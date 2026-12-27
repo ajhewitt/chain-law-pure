@@ -1,0 +1,439 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\lin}[1]{\langle #1\rangle}
+\newcommand{\V}{V_{+}}
+\newcommand{\tr}{\operatorname{tr}}
+\numberwithin{equation}{section}
+
+\title{Filters leave pure states pure}
+\author{Alastair Hewitt}
+\address{ant\'E -- Institute for Research in Anticipatory Systems, Boston, MA, USA}
+\email{hewitt@ante.institute}
+\thanks{ORCID: \href{https://orcid.org/0009-0005-0373-993X}{0009-0005-0373-993X}}
+\date{27 December 2026}
+\subjclass[2020]{Primary 81P16; Secondary 81P10, 17C27, 52A20}
+\keywords{filter, pure state, transition probability, chain law, Jordan algebra, self-dual cone}
+
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+A filter lets a state pass with some probability and may change it. In quantum theory, what a filter leaves of a pure state is pure. We show that this need not be assumed. Let the states form a compact convex set of finite dimension, let every pure state have a filter in the sense of Alfsen and Shultz, and let the transition probabilities of the pure states be symmetric. Then what the filters leave of a pure state is pure, and the set is the state space of a Euclidean Jordan algebra. In the theorem of Alfsen and Shultz the purity is a further assumption, and since the work of Araki in 1980 it has been open whether it is needed. The result holds in infinite dimension, too, under a condition of compactness that the density operators satisfy; without it the purity can fail. Filters and a self-dual cone alone are not enough. Conversely, if all faces have filters that leave pure states pure, the probabilities of two filters in a row multiply (the chain law), and by an earlier paper the transition probabilities are then symmetric, unless an irreducible part of the set has rank two. We also show that a self-dual cone of finite dimension in which every vector is a combination of orthonormal vectors of the cone with a fixed sum is the cone of squares of a Euclidean Jordan algebra. This answers a question of Niestegge.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Light that is fully polarized is still fully polarized behind a second polarizer, in another direction. In quantum theory every ideal filter is like this: what it leaves of a pure state is a pure state. Does it have to be so, or is it an assumption of its own?
+
+The question can be asked without a Hilbert space. Let the states of a system be the points of a compact convex set, whose extreme points are the pure states. A filter lets a state pass with some probability and leaves another state in its place, and a state that is certain to pass is left as it is. The probability that a pure state $y$ passes the filter for a pure state $x$ is their transition probability. Alfsen and Shultz found out which convex sets are the state spaces of Jordan algebras. For finite dimension their theorem says the following \cite{AS78,AS}, \cite[Theorem~16]{BMU}. If every face of the set has a filter, if the transition probabilities are symmetric, and if the filters take pure states to multiples of pure states, then the set is the state space of a Euclidean Jordan algebra. Such an algebra is a direct sum of algebras of Hermitian matrices over the real numbers, the complex numbers or the quaternions, of spin factors, and of copies of one exceptional algebra \cite[Chapter~V]{FK}. So here the purity is an assumption. Araki came to the same theorem by a somewhat weaker notion of a filter \cite{Ar}. He thought it possible that this assumption is not needed, but he had neither a proof nor a counterexample, and he used it for systems with three exclusive states only \cite[pp.~65--66]{Ar2}. Barnum and Hilgert state that it is not known whether it can be dropped \cite[\S10.3.3]{BH}. Ayupov and Yadgorov have a theorem without it for sets that are symmetric under certain reflections \cite{AY}.
+
+It can be dropped (Theorem~\ref{t:pure}). The reason is a kind of monogamy. Let $x_1,x_2,x_3$ be pure states that exclude one another, so that none of them passes the filter for another one, and suppose that all three can move along the same direction. Let $x_1$ move by a small distance $\delta$ in this direction, and $x_2$ and $x_3$ by the same distance in the opposite one. Up to terms of higher order, each of them then fails to pass the filter for its old state with the probability $\frac12\delta^2$. The opposite motions alone would lower the transition probability between $x_1$ and $x_2$ from $0$ to $-\delta^2$. So something has to make up for $\delta^2$: the new $x_1$ passes the filter for the old $x_2$, or the new $x_2$ passes that for the old $x_1$. The latter can only happen with a probability up to $\frac12\delta^2$, because this is all that $x_2$ has lost. So the new $x_1$ passes the filter for the old $x_2$ with a probability of at least $\frac12\delta^2$, and that for the old $x_3$ as well. But $\frac12\delta^2$ is all that $x_1$ has lost. So there is room for one of them and not for two. States interfere in pairs, and from there it is a short way to the purity and to the product of the algebra (Theorem~\ref{t:jordan}).
+
+The purity has a meaning of its own for the probabilities. If filters leave pure states pure, then the probabilities of two filters in a row obey the \emph{chain law}, $p(x,G)=p(x,F)\,p(x_F,G)$, where $x_F$ is the pure state that the filter for $F$ leaves of $x$, and whatever passes $G$ is certain to pass $F$. This law is the point from which the companion papers \cite{He1,He2,He5} begin. So for state spaces with filters the chain law need not be put in; it comes from the symmetry of the transition probabilities. Conversely, the chain law makes the transition probabilities symmetric on every projective plane \cite{He2}. If no irreducible part of the system has just two exclusive states, the two say the same (Corollary~\ref{c:chain}).
+
+The result can also be stated without filters. A self-dual cone is the cone of squares of a Euclidean Jordan algebra if every vector is a combination of orthonormal vectors of the cone whose sum is a fixed vector (Corollary~\ref{c:spec}). Niestegge asked whether there are such cones beyond the Jordan algebras \cite{Ni24}. There are none.
+
+The dimension need not be finite. It is enough that there is a topology in which the transition probabilities are continuous and the states, with their multiples by numbers from $0$ to $1$, form a compact set (Theorem~\ref{t:infinite}). For density operators this is so. Without such a condition the purity can fail, even if the dimension is finite and every state is a mixture of pure states. It can also fail if the transition probabilities are not symmetric, even if the cone over the states is self-dual. The example in Section~\ref{s:needed} settles a question of Barnum and Hilgert \cite[\S10.3.3]{BH}.
+
+\section{Setting and results}\label{s:setting}
+
+\subsection{Filters}
+
+Let $V$ be a real vector space of finite dimension, $\V\subset V$ a closed convex cone that spans $V$ and contains no line, and $u$ a linear form on $V$ with $u>0$ on $\V\setminus\{0\}$. The points of the compact convex set $K=\{x\in\V:u(x)=1\}$ are the \emph{states}, and its extreme points are the \emph{pure states}. Every compact convex set of finite dimension is of this form. A convex set $F\subset K$ is a \emph{face} of $K$ if a proper mixture of two states is in $F$ only if both states are in $F$. For linear forms $b\ge0$ means that $b$ is $\ge0$ on $\V$.
+
+A \emph{filter} is a linear map $P$ of $V$ into itself with $P^2=P$, $P\V\subset\V$ and $u\circ P\le u$. The state $x$ passes it with the probability $u(Px)$. Two filters $P$ and $P'$ are \emph{complementary} if for all $v\in\V$ and all linear forms $b\ge0$
+\begin{equation}\label{e:compl}
+\begin{aligned}
+Pv=0&\iff P'v=v, &\qquad P'v=0&\iff Pv=v,\\
+b\circ P=0&\iff b\circ P'=b, & b\circ P'=0&\iff b\circ P=b.
+\end{aligned}
+\end{equation}
+These maps are the duals of the $P$-projections, or compressions, of \cite{AS}. In quantum theory $P\rho=e\rho e$ and $P'\rho=(1-e)\rho(1-e)$ with a projection $e$. We assume the following.
+\begin{itemize}
+\item[(F)] For every pure state $x$ there are complementary filters $P_x$ and $P_x'$ such that $P_x\V$ consists of the vectors $\lambda x$ with $\lambda\ge0$.
+\end{itemize}
+We fix such a pair for every $x$. Then $P_xv=\hat x(v)\,x$ with a linear form $\hat x$, and $0\le\hat x\le u$ and $\hat x(x)=1$. The number $\hat x(y)$ is the probability that the state $y$ passes the filter $P_x$. For pure states it is their \emph{transition probability}.
+\begin{itemize}
+\item[(S)] $\hat x(y)=\hat y(x)$ for all pure states $x$ and $y$.
+\end{itemize}
+We say that $x$ \emph{excludes} the state $y$ if $\hat x(y)=0$. Let $K_x$ be the set of these $y$, and $V_x$ its span.
+
+\subsection{Results}
+
+The two assumptions are enough for the purity of what the filters leave, and for the product of the algebra.
+
+\begin{theorem}\label{t:pure}
+Let {\rm(F)} and {\rm(S)} hold. If $x\ne y$ are pure states, then $P_x'y$ is a positive multiple of a pure state.
+\end{theorem}
+
+\begin{theorem}\label{t:jordan}
+Let {\rm(F)} and {\rm(S)} hold. Then $V$ has a product that makes it a Euclidean Jordan algebra. Its cone of squares is $\V$, and its trace is $u$. For pure states $x$ and all $v\in V$ the product is $x\circ v=\frac12(v+P_xv-P_x'v)$.
+\end{theorem}
+
+It follows that every face of $K$ has a filter, and that all these filters take pure states to multiples of pure states (Lemma~\ref{l:faces}). Conversely, the state spaces of the Euclidean Jordan algebras have the properties (F) and (S); see \cite[\S10.3.3]{BH}. Without (S) both theorems fail, even if every face has a filter (Section~\ref{s:needed}).
+
+Now let every face $F$ of $K$ have a filter, that is, let there be complementary filters $P_F$ and $P_F'$ such that $P_F\V$ is the cone over $F$. Let $F'$ be the face of the states $y$ with $P_Fy=0$, so that $P_F'\V$ is the cone over $F'$. A pure state $x$ passes the filter for $F$ with the probability $p(x,F)=u(P_Fx)$. If this is not $0$, let $x_F$ be the state with $P_Fx=p(x,F)\,x_F$. For faces $G\subset F$ we have $P_GP_F=P_G$ (Lemma~\ref{l:nested}). So $p(x,G)=p(x,F)\,u(P_Gx_F)$, which only says that one filter can be put behind the other. If $x_F$ is a pure state, this is the \emph{chain law}
+\begin{equation}\label{e:chain}
+p(x,G)=p(x,F)\,p(x_F,G)\qquad\text{for }G\subset F\text{ and }p(x,F)\ne0.
+\end{equation}
+The \emph{rank} of $K$ is the greatest number of steps in a chain of faces $\emptyset\subset F_1\subset F_2\subset\dots\subset K$. The set $K$ is the \emph{direct sum} of two of its faces if it is their convex hull and $V$ is the direct sum of their spans. It is \emph{irreducible} if it is not the direct sum of two nonempty faces.
+
+\begin{corollary}\label{c:chain}
+Let every face of $K$ have a filter, and let no irreducible direct summand of $K$ have rank two. Then the transition probabilities are symmetric if and only if the filters take pure states to multiples of pure states. In this case $K$ is the state space of a Euclidean Jordan algebra.
+\end{corollary}
+
+In rank two the purity says nothing. Every strictly convex body with a smooth boundary has filters for all its faces, and what they leave of a pure state is a multiple of a pure state; for the unit balls of norms see \cite[Example~5.3]{He1}. By Theorem~\ref{t:jordan} symmetry leaves only the ellipsoids.
+
+Sections~\ref{s:cone} to~\ref{s:proofs} prove the two theorems, and Section~\ref{s:chain} the corollary. Section~\ref{s:cones} is about cones, and Section~\ref{s:infinite} about infinite dimension.
+
+\section{From filters to a cone}\label{s:cone}
+
+\begin{lemma}\label{l:frames}
+Let {\rm(F)} and {\rm(S)} hold, and let $x$ be a pure state.
+\begin{itemize}
+\item[(a)] $P_x'$ maps $\V$ onto the cone over $K_x$ and is the identity there. If $b\ge0$ is a linear form with $b(x)=0$, then $b\circ P_x'=b$.
+\item[(b)] Let $b$ be a linear form whose greatest value on $K$ is $b(x)$. Then there are pure states $x_1=x,x_2,\dots,x_d$ and numbers $\lambda_1\ge\dots\ge\lambda_d$ with $\hat x_i(x_j)=\delta_{ij}$, $u=\sum\hat x_i$ and $b=\sum\lambda_i\hat x_i$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) For $v\in\V$ we have $P_xv=0$ if and only if $\hat x(v)=0$. So by \eqref{e:compl} the $v\in\V$ with $P_x'v=v$ are the vectors of the cone over $K_x$, and $P_x'\V$ consists of such $v$. If $b\ge0$ and $b(x)=0$, then $b\circ P_x=b(x)\hat x=0$, and $b\circ P_x'=b$ by \eqref{e:compl}.
+
+(b) We show this for all cones with linear forms $\hat x$ and maps $P_x'$ for the pure states $x$ that satisfy (a), (S), $0\le\hat x\le u$ and $\hat x(x)=1$. We begin with the claim that the cone over $K_x$ in $V_x$ is of this kind, too. The set $K_x$ is a face of $K$, so its extreme points are pure states. Let $y$ be one of them. By (a) for $y$ and the form $\hat x$, which is $0$ at $y$, we have $\hat x\circ P_y'=\hat x$. So $P_y'$ maps the cone over $K_x$ into itself, and therefore onto the cone over $K_x\cap K_y$. If a linear form $b$ on $V_x$ is $\ge0$ on this cone and $b(y)=0$, then $b\circ P_x'\ge0$ on $\V$ and it is $0$ at $y$. So $b\circ P_x'\circ P_y'=b\circ P_x'$, and on $V_x$ this is $b\circ P_y'=b$.
+
+Now we use induction on $\dim V$; note that $x\notin V_x$. By (a) for the forms $u-\hat x$ and $b(x)u-b$, and since $\hat x\circ P_x'=0$,
+\[u=\hat x+u\circ P_x'\qquad\text{and}\qquad b=b(x)\,\hat x+b\circ P_x' .\]
+If $K_x$ is empty, then $P_x'=0$, and we are done. Otherwise there are $x_2,\dots,x_d\in K_x$ as in (b) for the restriction of $b$ to $V_x$, and $\lambda_2\le b(x)$ is the greatest value of $b$ on $K_x$. For $i\ge2$ we have $\hat x_i(x)=\hat x(x_i)=0$ by (S), so $\hat x_i\circ P_x'=\hat x_i$ by (a). Therefore $u\circ P_x'=\sum_{i\ge2}\hat x_i$ and $b\circ P_x'=\sum_{i\ge2}\lambda_i\hat x_i$ on $V$.
+\end{proof}
+
+\begin{lemma}\label{l:cone}
+Let {\rm(F)} and {\rm(S)} hold. Then $V$ has a scalar product and an element $1$ such that $u=\lin{1,\cdot\,}$ and $\hat x=\lin{x,\cdot\,}$ for all pure states $x$. For it we have:
+\begin{itemize}
+\item[(A)] $\V=\{v\in V:\lin{v,w}\ge0\text{ for all }w\in\V\}$.
+\item[(B)] All pure states have length $1$.
+\item[(C)] $T_x\V\subset\V$ for every pure state $x$, where $T_x$ is the orthogonal projection of $V$ on $V_x$.
+\end{itemize}
+Here $T_x=P_x'$. Conversely, if a space $V$ with a scalar product, a closed convex cone $\V$ and $u=\lin{1,\cdot\,}$ with a point $1$ in the interior of $\V$ satisfy {\rm(A)}--{\rm(C)}, where $K_x=\{y\in K:\lin{x,y}=0\}$, then {\rm(F)} and {\rm(S)} hold with $P_xv=\lin{x,v}x$ and $P_x'=T_x$.
+\end{lemma}
+
+\begin{proof}
+Let $\sum\alpha_iy_i=0$ with pure states $y_i$. For every pure state $z$ we have $\sum\alpha_i\hat y_i(z)=\hat z(\sum\alpha_iy_i)=0$ by (S), so $\sum\alpha_i\hat y_i=0$. Hence $y\mapsto\hat y$ extends to a linear map $v\mapsto\hat v$ of $V$ into its dual. By Lemma~\ref{l:frames}(b) it is onto, so it is bijective, and every $v\in V$ is of the form $\sum\lambda_ix_i$ with $x_i$ as in the lemma. So $\lin{v,w}=\hat v(w)$ is symmetric, and $\lin{v,v}=\sum\lambda_i^2$. With $1=\sum x_i$ we get $u=\lin{1,\cdot\,}$. (B) is $\hat x(x)=1$. For $v\in\V$ we have $\hat v\ge0$. If $\hat v\ge0$, then $\lambda_i=\hat v(x_i)\ge0$ and $v\in\V$. This is (A). For a pure state $z\in K_x$ we have $\hat z(x)=0$, so $\lin{z,P_x'v}=\lin{z,v}$ by Lemma~\ref{l:frames}(a). As $P_x'v\in V_x$, this says $P_x'=T_x$, and (C) follows.
+
+Conversely, let (A)--(C) hold. A state $y$ is a mean of pure states, so $|y|\le1$. By (A), $1-x\in\V$. As this is orthogonal to $x$, it is in $V_x$, and $T_x1=1-x$. So $u\circ T_x=u-\lin{x,\cdot\,}$. If $v\in\V$ and $T_xv=0$, then $\lin{1,v}=\lin{x,v}\le|v|\le\lin{1,v}$, and $v$ is a multiple of $x$. The rest of \eqref{e:compl} for $v$ is clear, and for forms it is the same, by (A) and because the maps are symmetric.
+\end{proof}
+
+So (F) and (S) say the same as (A)--(C). \emph{From now on, and to the end of Section~\ref{s:proofs}, {\rm(F)} and {\rm(S)} hold, and $V$ has this scalar product.} All states have $|y|\le1$, and the pure states are the states of length $1$. A \emph{frame} is a set of pure states $x_1,\dots,x_d$ that are orthonormal and have the sum $1$. So $d=|1|^2$, and $\sum\lin{x_i,y}=1$ for every state $y$. By Lemma~\ref{l:frames}(b) every $v\in V$ has the form
+\begin{equation}\label{e:spec}
+v=\sum\lambda_ix_i,\qquad x_1,\dots,x_d\ \text{a frame},\quad\lambda_1\ge\dots\ge\lambda_d ,
+\end{equation}
+and for $x_1$ we can take any pure state at which $\lin{v,\cdot\,}$ is greatest on $K$. Let $x$ be a pure state and $s$ a state. For all $g\in\V$ with $|g|\le1$ that are orthogonal to $x$ we have
+\begin{equation}\label{e:mono}
+\lin{g,s}\le1-\lin{x,s},
+\end{equation}
+because $\lin{g,s}=\lin{g,T_xs}\le|T_xs|\le\lin{1,T_xs}=\lin{1-x,s}$. What a state gives to $x$ it cannot give to anything that $x$ excludes.
+
+\begin{lemma}\label{l:commute}
+Let the pure states $x_1,\dots,x_m$ exclude one another. Then the projections $T_{x_i}$ commute, and their product is the projection on the span of the states that all $x_i$ exclude. The $x_i$ belong to a frame.
+\end{lemma}
+
+\begin{proof}
+If the pure states $x$ and $y$ exclude one another, then $T_y$ maps $V_x$ into itself, as we have seen in the proof of Lemma~\ref{l:frames}, so $T_xT_yT_x=T_yT_x$. The left side is symmetric, so $T_xT_y=T_yT_x$. The product of all $T_{x_i}$ is the projection on the intersection of the $V_{x_i}$. It takes $\V$ into $\V$, so it is the projection on the span of the states that all $x_i$ exclude. It takes $1$ to $1-\sum x_i$. So this is in $\V$, and it is $\sum\mu_jz_j$ with a frame $z_1,\dots,z_d$ and $\mu_j\ge0$. It is orthogonal to the $x_i$. If $\mu_j>0$, then $z_j$ is orthogonal to them, too, and $\mu_j=\lin{1-\sum x_i,z_j}=1$. So the $x_i$ and these $z_j$ are a frame.
+\end{proof}
+
+\section{Pure states close to a pure state}\label{s:close}
+
+\begin{lemma}\label{l:tangent}
+Let $x$ be a pure state, and let $f\in V$ be orthogonal to $x$ and to $K_x$. For $\delta>0$ let $s_\delta$ be a pure state at which $\lin{x+\delta f,\cdot\,}$ is greatest on $K$. Then $s_\delta=x+\delta f+o(\delta)$ for $\delta\to0$.
+\end{lemma}
+
+\begin{proof}
+Write $s=s_\delta$. By \eqref{e:spec}, $x+\delta f=\lambda s+r-w$, where $r$ and $w$ are in $\V$ and orthogonal to $s$ and to one another. Here $1=\lin{x+\delta f,x}\le\lambda\le|x+\delta f|=(1+\delta^2|f|^2)^{1/2}$, and
+\[(\lambda-1)^2+|r|^2+|w|^2=|x+\delta f-s|^2=2+\delta^2|f|^2-2\lambda\le\delta^2|f|^2 .\]
+So $|r|\le\delta|f|$, $|w|\le\delta|f|$ and $|s-x|\le2\delta|f|$. The limit points of $r/\delta$ and $w/\delta$ for $\delta\to0$ are in $\V$, and they are orthogonal to $x$, because $s\to x$. So they are orthogonal to $f$. Hence $\lin{f,r}$ and $\lin{f,w}$ are $o(\delta)$. Now $|w|^2=-\lin{x+\delta f,w}\le-\delta\lin{f,w}$, and $|r|^2=\lin{x+\delta f,r}=\lin{x,r}+\delta\lin{f,r}$, where $\lin{x,r}\le|r|\,(1-\lin{s,x})=\frac12|r|\,|s-x|^2$ by \eqref{e:mono} with $x$ and $s$ exchanged. Hence $r$ and $w$ are $o(\delta)$, and $s=x+\delta f+o(\delta)$.
+\end{proof}
+
+\section{Three pure states}\label{s:three}
+
+\begin{proposition}\label{p:three}
+Let $x_1,x_2,x_3$ be three members of a frame, and let $f\in V$ with $T_{x_1}f=T_{x_2}f=T_{x_3}f=0$. Then $f=0$.
+\end{proposition}
+
+\begin{proof}
+The vector $f$ is orthogonal to $K_{x_1}$, $K_{x_2}$ and $K_{x_3}$, and so also to $x_1$, $x_2$ and $x_3$, each of which is in one of these sets. By Lemma~\ref{l:tangent} there are pure states $s_i=x_i+h_i$ with
+\[h_1=\delta f+o(\delta),\qquad h_2=-\delta f+o(\delta),\qquad h_3=-\delta f+o(\delta)\]
+for $\delta\to0$. We have $1-\lin{s_i,x_i}=\frac12|h_i|^2$. So $\lin{s_1,x_2+x_3}\le\frac12|h_1|^2$, since the sum over a frame is $1$, and $\lin{x_1,s_j}\le\frac12|h_j|^2$ for $j=2,3$ by \eqref{e:mono}. Therefore
+\begin{align*}
+0\le\lin{s_1,s_2+s_3}&=\lin{s_1,x_2+x_3}+\lin{x_1,s_2+s_3}+\lin{h_1,h_2+h_3}\\
+&\le\tfrac12\bigl(|h_1|^2+|h_2|^2+|h_3|^2\bigr)+\lin{h_1,h_2+h_3}=\bigl(\tfrac32-2\bigr)\delta^2|f|^2+o(\delta^2).
+\end{align*}
+Hence $f=0$.
+\end{proof}
+
+With two states in the place of three, $\frac32-2$ becomes $1-1=0$. This is why pairs are possible.
+
+Let $x_1,\dots,x_d$ be a frame and $T_k=T_{x_k}$. These projections commute, so $V$ is the orthogonal sum of their joint eigenspaces. By the proposition at most two of the $T_k$ are $0$ on such a space. If all of them are $1$ there, then the space is $0$, because no state is excluded by all $x_k$. If only $T_i$ is $0$, then the space is $\R x_i$, because $x_i$ is the only state that all other $x_k$ exclude. Let $N_{ij}$ be the space on which $T_i$ and $T_j$ are $0$ and all other $T_k$ are $1$. In quantum theory it holds the matrix element of $x_i$ and $x_j$. So
+\begin{equation}\label{e:peirce}
+V=\bigoplus_i\R x_i\oplus\bigoplus_{i<j}N_{ij}.
+\end{equation}
+This is the Peirce decomposition for the frame.
+
+\section{Proofs of Theorems~\ref{t:pure} and~\ref{t:jordan}}\label{s:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{t:pure}]
+By Lemma~\ref{l:cone}, $P_x'=T_x$. Let $x_1=x,x_2,\dots,x_d$ be a frame and $p_i=\lin{x_i,y}$. So $p_i\ge0$ and $\sum p_i=1$. By \eqref{e:peirce}, $y=\sum p_ix_i+\sum_{i<j}y_{ij}$ with $y_{ij}\in N_{ij}$. The product of the $T_k$ with $k\ne i,j$ takes $y$ to $p_ix_i+p_jx_j+y_{ij}$. By (C) this is in $\V$, so it is $p_i+p_j$ times a state, and its length is at most $p_i+p_j$. Hence $|y_{ij}|^2\le2p_ip_j$. Now
+\[1=|y|^2=\sum p_i^2+\sum_{i<j}|y_{ij}|^2\le\Bigl(\sum p_i\Bigr)^2=1,\]
+so $|y_{ij}|^2=2p_ip_j$ for all $i<j$. Since $T_xy=\sum_{i\ge2}p_ix_i+\sum_{2\le i<j}y_{ij}$, we get $|T_xy|=\sum_{i\ge2}p_i=1-p_1$. This is $\lin{1,T_xy}$, and it is not $0$, because $y\ne x$. So $T_xy$ is a positive multiple of a state of length $1$, which is pure.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:jordan}]
+(i) \emph{A symmetry.} For pure states $x\ne y$ let $y_x$ be the pure state with $T_xy=(1-\lin{x,y})\,y_x$. We show that $x+y_x=y+x_y$. Let $x,y_x,x_3,\dots,x_d$ be a frame, and let $j\ge3$. Then $\lin{y,x_j}=\lin{y,T_xx_j}=\lin{T_xy,x_j}=0$, and so $\lin{T_yx,x_j}=\lin{x,T_yx_j}=\lin{x,x_j}=0$. Hence $y$ and $x_y$ are orthogonal to $x_j$. As the sum over a frame is $1$, we get $\lin{x+y_x,y}=1=\lin{x+y_x,x_y}$. So $\lin{x+y_x,y+x_y}=2$. Both sums have the square length $2$, so they are equal.
+
+(ii) \emph{The product.} For a pure state $x$ let $L_x=\frac12(I+P_x-T_x)$, where $I$ is the identity. Then $L_xx=x$, and $L_xy=\frac12\bigl(x+y-(1-\lin{x,y})(x+y_x)\bigr)$ for pure states $y\ne x$. By (i), $L_xy=L_yx$. For $a=\sum\alpha_ix_i$ with pure states $x_i$ let $L_a=\sum\alpha_iL_{x_i}$. As $L_ay=\sum\alpha_iL_yx_i=L_ya$ for all pure states $y$, this depends on $a$ only, and $a\circ b=L_ab$ is a commutative bilinear product. We have $1\circ y=L_y1=\frac12\bigl(1+y-(1-y)\bigr)=y$. As the $L_x$ are symmetric, $\lin{a\circ b,c}=\lin{b,a\circ c}$.
+
+(iii) \emph{The Jordan identity.} If the pure states $x$ and $y$ exclude one another, then $x\circ y=0$, and $L_x$ and $L_y$ commute, because $P_xP_y=P_yP_x=0$, $P_xT_y=T_yP_x=P_x$ and $T_xT_y=T_yT_x$. Let $a=\sum\lambda_ix_i$ with a frame. Then $a\circ a=\sum\lambda_i^2x_i$, and $L_a$ commutes with $L_{a\circ a}$. This is the Jordan identity. So $V$ is a Euclidean Jordan algebra. The $x_i$ are primitive idempotents, because they are extreme, and the trace of $a$ is $\sum\lambda_i=u(a)$. The squares are the $\sum\mu_ix_i$ with $\mu_i\ge0$, and these are the elements of $\V$, because $\lambda_i=\lin{a,x_i}\ge0$ for $a\in\V$.
+\end{proof}
+
+\begin{lemma}\label{l:faces}
+Let $F$ be a nonempty face of $K$. There are a frame $x_1,\dots,x_d$ and a number $k$ such that $F$ is the set of the states that $x_{k+1},\dots,x_d$ exclude. The product of the $T_{x_i}$ with $i>k$ and that of the $T_{x_i}$ with $i\le k$ are complementary filters for $F$. Both take pure states to multiples of pure states.
+\end{lemma}
+
+\begin{proof}
+Let $h=\sum_{i\le k}\lambda_ix_i$ with $\lambda_i>0$ and a frame $x_1,\dots,x_d$ be a point in the relative interior of $F$. If $y\in F$, then $h-\varepsilon y\in\V$ for some $\varepsilon>0$, so $x_{k+1},\dots,x_d$ exclude $y$. Conversely, if they exclude the state $y$, then the product $P$ of the $T_{x_i}$ with $i>k$ takes $1-y$ to $x_1+\dots+x_k-y$, so this is in $\V$. Hence a multiple of $h$ minus $y$ is in $\V$, and $y\in F$. Let $P'$ be the product of the $T_{x_i}$ with $i\le k$. For $v\in\V$ both $Pv=0$ and $P'v=v$ say that $\lin{x_i,v}=0$ for all $i\le k$, and in the same way with $P$ and $P'$ exchanged. For forms it is the same, because the maps are symmetric. The remaining claim is Theorem~\ref{t:pure}.
+\end{proof}
+
+\section{The chain law}\label{s:chain}
+
+\begin{lemma}\label{l:nested}
+Let $G\subset F$ be faces of $K$, and let $P_G,P_G'$ and $P_F,P_F'$ be complementary filters for them. Then $F'\subset G'$ and $P_GP_F=P_G$.
+\end{lemma}
+
+\begin{proof}
+Let $y\in F'$. The form $b=u\circ P_F'$ is $0$ on $F$, so $b\circ P_G=0$ and $b=b\circ P_G'$ by \eqref{e:compl}. Hence $1=b(y)=u(P_F'P_G'y)\le u(P_G'y)$. By \eqref{e:compl} for the form $u-u\circ P_G$ we have $u\circ P_G+u\circ P_G'=u$. So $P_Gy=0$, that is, $y\in G'$. Now let $b\ge0$ be any linear form. Then $b\circ P_G$ is $0$ on $G'\supset F'$, so $b\circ P_G\circ P_F'=0$ and $b\circ P_G\circ P_F=b\circ P_G$ by \eqref{e:compl}. This shows $P_GP_F=P_G$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:chain}]
+(i) Let the transition probabilities be symmetric. Then we have the scalar product of Lemma~\ref{l:cone}. For a pure state $z\in F$ and $v\in V$ we get $\lin{z,P_Fv}=\lin{z,v}$ from Lemma~\ref{l:nested} with $G=\{z\}$. So $P_F$ is the orthogonal projection on the span of $F$, which is the filter of Lemma~\ref{l:faces}. It takes pure states to multiples of pure states.
+
+(ii) Let the filters take pure states to multiples of pure states. The faces of $K$ form an orthomodular lattice with the orthocomplement $F\mapsto F'$ \cite[Proposition~3.1]{BBKM}. It has finite length, and every face is the join of its pure states. Let $x$ be a pure state and $p(x,F)\ne0$. If a face $N$ contains $F'$, then $N'\subset F$, and by Lemma~\ref{l:nested} $P_N'x=P_N'P_Fx$. So $x\in N$ if and only if $x_F\in N$. Hence $x\vee F'=x_F\vee F'$, and by the orthomodular law $x_F=(x\vee F')\wedge F$. So the lattice has the covering property: if $x$ is not in $F'$, there is no face between $F'$ and $x\vee F'$. And \eqref{e:chain} is the chain law of \cite{He1,He2}, with the same $x_F$. As in \cite[Section~6]{He2}, such a lattice is a finite product of irreducible ones, which are orthocomplemented projective geometries, and $K$ is the corresponding direct sum.
+
+Let $x\ne y$ be pure states. If they are in different summands, they exclude each other. Otherwise the summand has rank at least three by assumption, and there is a face $E$ of rank three that contains $x$ and $y$ and whose faces form a projective plane with the orthocomplement $G\mapsto G'\cap E$. For $x\in E$ and $G\subset E$ we have $(x\vee(G'\wedge E))\wedge G=x_G$ by the modular law. This is condition (T3) of \cite[Definition~2.1]{He2}, and (T1) there follows from \eqref{e:compl}. For (T2) note that $E'\subset G'$. So $P_E'P_G'x=P_E'x=0$ by Lemma~\ref{l:nested}, and $P_G'x$ is in the cone over $G'\cap E$. By the same lemma the filter for $G'\cap E$ takes $x$ to $P_G'x$, and $u(P_Gx)+u(P_G'x)=1$. So $p$ is a transition probability on this plane, and by \cite[Theorem~5]{He2} it is symmetric. Now Theorem~\ref{t:jordan} applies.
+\end{proof}
+
+\section{Cones}\label{s:cones}
+
+\begin{corollary}\label{c:spec}
+Let $V$ be a Euclidean space of finite dimension, let $\V\subset V$ be a closed convex cone with $\lin{v,w}\ge0$ for all $v,w\in\V$, and let $1\in V$. Suppose that every $v\in V$ has the form $v=\sum\lambda_ix_i$ with orthonormal vectors $x_1,\dots,x_d\in\V$ whose sum is $1$. Then $V$ is a Euclidean Jordan algebra with the unit $1$, and $\V$ is the cone of its squares.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{l:cone} and Theorem~\ref{t:jordan} we have to show (A), (B) and (C). Let $v=\sum\lambda_ix_i$ as in the corollary. Then $\lin{1,x_i}=1$, and $v\in\V$ if and only if all $\lambda_i=\lin{v,x_i}$ are $\ge0$. This gives (A). So $\lin{1,v}=\sum\lambda_i>0$ for all $v\ne0$ in $\V$, and $1$ is in the interior of $\V$ by (A). A pure state $y=\sum\lambda_ix_i$ is one of the $x_i$, because $\lambda_i\ge0$ and $\sum\lambda_i=1$. This is (B).
+
+Let $x$ be a pure state and $z=1-x$. We have seen that $x$ belongs to a set of orthonormal vectors in $\V$ with the sum $1$. So $z\in\V$, $\lin{z,x}=0$ and $|z|^2=\lin{z,1}$. If $K_x$ is empty, there is nothing to show. Otherwise let $h$ be a point in the relative interior of the cone over $K_x$, and let $h=\sum\mu_ig_i$ with $g_1,\dots,g_d$ as in the corollary. If $\mu_i>0$, then $\lin{h,x}=0$ gives $\lin{g_i,x}=0$. So $g_i\in K_x$ and $\lin{z,g_i}=1$. If $\mu_i=0$, then $h-\varepsilon z\in\V$ for some $\varepsilon>0$, and $0=\lin{h,g_i}\ge\varepsilon\lin{z,g_i}\ge0$. Let $z'$ be the sum of the $g_i$ with $\mu_i>0$, and let $n$ be their number. Then $\lin{z,z'}=n$ and $\lin{z,1}=n$, so $|z-z'|^2=n-2n+n=0$. Hence $z=z'$. As $z$ is a multiple of $h$ plus a sum of the $g_i$ in $K_x$ with coefficients $\ge0$, it is in the relative interior, too.
+
+Now let $w\in V_x$ and $\lin{w,g}\ge0$ for all $g\in K_x$. For large $c$ we can take $h=w+cz$. Then $w=\sum(\mu_i-c)g_i$, where the sum is over the $i$ with $\mu_i>0$. As these $g_i$ are in $K_x$, the coefficients are $\lin{w,g_i}\ge0$, and $w\in\V$. For $v\in\V$ this applies to $w=T_xv$, since $\lin{T_xv,g}=\lin{v,g}\ge0$. This is (C).
+\end{proof}
+
+The argument for (C) is that of \cite[Lemma~B.6]{AOU}. We give two applications.
+
+\emph{Transition probabilities in self-dual cones.} Niestegge calls a unit vector of a self-dual cone $\V$ an \emph{atom} if it is not the sum of two orthogonal vectors of $\V$ other than $0$. In every self-dual cone each vector is a combination of orthogonal atoms \cite[Lemma~7]{Ni24}. This includes the cone over a regular pentagon, which is self-dual if its height is chosen well, and which does not belong to a Jordan algebra; see \cite[footnote~7]{BH}. Niestegge studies the cones for which all maximal sets of orthogonal atoms have the same sum and which have one further property, and he asks whether some of them do not come from Euclidean Jordan algebras \cite[\S7]{Ni24}. If we add the missing atoms with coefficients $0$, we have the assumption of Corollary~\ref{c:spec}. So there are none, and the further property is not needed.
+
+\emph{Entropy.} Arai, Ono and Umekawa define the entropy of a state by the finest sharp observables of a theory. Suppose that at some state it takes the value $\log N$, where $N$ is the greatest number of states that one observation can tell apart, and that it has an expansion to second order there. Then the cone over the states has the property of Corollary~\ref{c:spec} \cite[Theorem~4]{AOU}. From an expansion to third order they get a Euclidean Jordan algebra \cite[Theorem~5]{AOU}. If such an expansion exists for a locally tomographic composite of two copies of a system, with all product states and product effects, they get a direct sum of complex quantum systems \cite[Theorem~6]{AOU}. By Corollary~\ref{c:spec} an expansion to second order is enough for both, since the proof of their Theorem~6 uses the third order only through their Theorem~5.
+
+\section{Infinite dimension}\label{s:infinite}
+
+\subsection{Convex sets}
+
+Let $V$ now be a real vector space of any dimension, $\V\subset V$ a convex cone that spans $V$, and $u$ a linear form on $V$ with $u>0$ on $\V\setminus\{0\}$. Let $B$ be the set of the $v\in\V$ with $u(v)\le1$. States, pure states and filters are defined as before, where the forms $b$ in \eqref{e:compl} are now those with $0\le b\le u$. In the place of finite dimension we assume the following.
+\begin{itemize}
+\item[(K)] There is a locally convex Hausdorff topology on $V$ in which $B$ is compact and the forms $\hat x$ of all pure states $x$ are continuous on $B$.
+\end{itemize}
+In finite dimension this is so for every closed cone. In quantum theory $V$ consists of the self-adjoint operators of trace class on a Hilbert space, and $u$ is the trace. A form $b$ with $0\le b\le u$ is then $\rho\mapsto\tr\rho a$ with a bounded operator $a$, $0\le a\le1$, and (F) and (S) hold as in finite dimension. As the dual space of the compact operators $V$ has a weak* topology, and with it (K) holds.
+
+\begin{theorem}\label{t:infinite}
+Let {\rm(F)}, {\rm(S)} and {\rm(K)} hold. If $x\ne y$ are pure states, then $P_x'y$ is a positive multiple of a pure state. The space $V$ is a dense subspace of a real Hilbert space $H$ with $\hat x=\lin{x,\cdot\,}$ for all pure states $x$. The space $H$ has a commutative product with $|a\circ b|\le|a||b|$ and $\lin{a\circ b,c}=\lin{b,a\circ c}$ that satisfies the Jordan identity. $\V$ is the set of the squares of the elements of $H$, and $u(a\circ a)=|a|^2$ for all $a\in H$. For pure states $x$ and all $v\in V$ the product is $x\circ v=\frac12(v+P_xv-P_x'v)$.
+\end{theorem}
+
+In quantum theory $H$ consists of the self-adjoint Hilbert--Schmidt operators. The theorem follows from Lemma~\ref{l:embed}, which takes the place of Lemma~\ref{l:cone}, and from Theorem~\ref{t:hilbert} below.
+
+Without a condition like (K) even the purity can fail. Let $c_0$ be the space of the real sequences with the limit $0$, and let $K$ consist of the $(r,s,z)\in\R^2\oplus c_0$ with $r^2+s^2\le1$ and $|z_n|\le\min\bigl(\frac12(1-s),\sqrt{1-r^2}\bigr)$ for all $n$. This is a disc that is thickened in infinitely many directions, and it is closed in the norm. A ball in $c_0$ has no extreme points. So at a pure state the minimum is $0$, and the pure states are $x=(0,1,0)$, $y=(1,0,0)$ and $y'=(-1,0,0)$. Their filters let the state $(r,s,z)$ pass with the probabilities $\frac12(1+s)$, $\frac12(1+r)$ and $\frac12(1-r)$. So (S) holds. The filters for $y$ and $y'$ are complementary to one another. The filter $P_x'$ lets the state pass with the probability $\frac12(1-s)$ and leaves the state $(0,-1,2z/(1-s))$. For vectors \eqref{e:compl} is clear. A form $b\ge0$ is given by an affine function on $K$. If $b(y)=0$, then $b$ does not depend on $z$, because for $r\to1$ the root goes to $0$ more slowly than $1-r$, and so $b$ is a multiple of $1-r$; for $y'$ it is the same. If $b(x)=0$, then $b=\alpha(1-s)+\zeta(z)$ with a number $\alpha$ and a linear form $\zeta$, and $b\circ P_x'=b$. If $b\circ P_x'=0$, then $b$ is $0$ at all states $(0,-1,z)$, and it is a multiple of $1+s$. So (F) holds. But $y$ passes $P_x'$ with the probability $\frac12$, and what is left is $(0,-1,0)$. This is not a pure state, since it is the mean of $(0,-1,z)$ and $(0,-1,-z)$ for all $z$ with $|z_n|\le1$.
+
+Nor is it enough that every state is a finite mixture of pure states, even in finite dimension. Let $V$ be a Euclidean space of dimension five, and let $1\in V$ with $|1|^2=3$ and $u=\lin{1,\cdot\,}$. Three orthonormal vectors $x_1,x_2,x_3$ with the sum $1$ are called a frame here. Let $w_i=x_i-\frac13\cdot1$, let $N$ be the plane that is orthogonal to the frame, and let $J$ be a linear isometry of the plane of the $w_i$ onto $N$. For small $\varphi>0$ the vectors $y_i=\frac13\cdot1+\cos\varphi\,w_i+\sin\varphi\,Jw_i$ are a frame, too, and $\lin{y_i,x_j}=\frac13(1-\cos\varphi)>0$ for $i\ne j$. We begin with one frame and add such frames one by one, each of them so close to one that is there that members of different frames always have positive products. This can be done so that every frame is approached, for $\varphi\to0$, with three $J$ that differ by rotations of $N$ by $120$ degrees. Let $\V$ be the set of the finite sums $\sum\lambda_iz_i$ with $\lambda_i\ge0$ and members $z_i$ of these frames. The members are the states of length $1$, and so they are the pure states. For $x=x_1$ let $P_xv=\lin{x_1,v}x_1$ and $P_x'v=\lin{x_2,v}x_2+\lin{x_3,v}x_3$. For vectors \eqref{e:compl} holds, because orthogonal members belong to the same frame. Let $\lin{c,\cdot\,}\ge0$ on $\V$ and $\lin{c,x_1}=0$, so $c=\beta_2x_2+\beta_3x_3+n$ with $n\in N$. As $1-\cos\varphi$ goes to $0$ faster than $\sin\varphi$, the $y_1$ close to $x_1$ give $\lin{n,Jw_1}\ge0$ for the three $J$. These three vectors $Jw_1$ span $N$ and have the sum $0$, so $n=0$ and $P_x'c=c$. The same holds for $x_2$ and $x_3$ in the place of $x_1$, and \eqref{e:compl} follows for all forms. So (F) and (S) hold. But if $y$ belongs to another frame, then $P_x'y$ is a sum of positive multiples of $x_2$ and $x_3$. The proof of Proposition~\ref{p:three} fails here, because a linear form need not take its greatest value on $K$.
+
+\subsection{Cones in a Hilbert space}
+
+Let $H\ne0$ be a real Hilbert space and $C\subset H$ a closed convex cone that is self-dual, that is, (A) holds for $H$ and $C$. Let $m\colon C\to[0,\infty]$ be additive and lower semicontinuous with $m(v)\ge|v|$, and for every $v\ne0$ in $C$ let there be some $g\ne0$ in $C$ with $v-g\in C$ and $m(g)<\infty$. As $m$ is additive and $\ge0$, it is increasing, and so $m(tv)=t\,m(v)$ for $t>0$. The states are now the $v\in C$ with $m(v)=1$, the pure states are the extreme points of their set, and $B$ is the set of the $v\in C$ with $m(v)\le1$. For a pure state $x$ let $V_x$ be the closed span of the vectors of $C$ that are orthogonal to $x$, and $T_x$ the orthogonal projection on $V_x$.
+
+\begin{theorem}\label{t:hilbert}
+For all pure states $x$ let $T_xC\subset C$, and let
+\begin{equation}\label{e:mass}
+m(T_xv)=m(v)-\lin{x,v}\qquad\text{for }v\in C\text{ with }m(v)<\infty .
+\end{equation}
+Then all pure states have length $1$. If $x\ne y$ are pure states, then $T_xy$ is a positive multiple of a pure state. The space $H$ has a product as in Theorem~{\rm\ref{t:infinite}}, with $m$ for $u$ and $x\circ v=\frac12(v+\lin{x,v}x-T_xv)$ for pure states $x$. Its squares are the $v\in C$ with $m(v)<\infty$, and they are dense in $C$.
+\end{theorem}
+
+For $v=x$ \eqref{e:mass} says $0=1-|x|^2$, because $T_xx=0$. So the pure states have length $1$. In finite dimension $m=\lin{1,\cdot\,}$ with some $1\in C$, and \eqref{e:mass} says that $T_x1=1-x$.
+
+\begin{lemma}\label{l:embed}
+Let {\rm(F)}, {\rm(S)} and {\rm(K)} hold. Then $V$ is a dense subspace of a real Hilbert space $H$ with $\hat x=\lin{x,\cdot\,}$ for all pure states $x$. There is a function $m$ on the closure $C$ of $\V$ in $H$ such that $C$ and $m$ satisfy the assumptions of Theorem~{\rm\ref{t:hilbert}}. The $v\in C$ with $m(v)<\infty$ are those of $\V$, where $m=u$, and $P_x'=T_x$ on $V$.
+\end{lemma}
+
+\begin{proof}
+(i) \emph{Forms.} Lemma~\ref{l:frames}(a) and its proof remain valid for forms $b\ge0$ that are bounded by a multiple of $u$. So $u\circ P_x'=u-\hat x$, and if $x$ excludes $y$, then $\hat y\circ P_x'=\hat y$ by (S). If $x_1,\dots,x_n$ exclude one another, we start with $u-\hat x_n\ge0$ and compose with $P_{x_{n-1}}',\dots,P_{x_1}'$. This gives $\hat x_1+\dots+\hat x_n\le u$.
+
+The set $B$ is compact, and its extreme points are $0$ and the pure states. So if a linear form $h\ne0$ is continuous on $B$, then $|h|$ is greatest on $B$ at some pure state $x_1$. Let $\lambda_1=h(x_1)$. As in the proof of Lemma~\ref{l:frames}(b), $h=\lambda_1\hat x_1+h_1$ with $h_1=h\circ P_{x_1}'$. The form $h_1$ is continuous on $B$, too. Let $|h_1|$ be greatest at $x_2$, and $\lambda_2=h_1(x_2)\ne0$. Then $|\lambda_2|=|h_1(P_{x_1}'x_2)|\le|\lambda_2|\,(1-\hat x_1(x_2))$, so $x_1$ and $x_2$ exclude one another. The form $h_2=h_1\circ P_{x_2}'=h_1-\lambda_2\hat x_2$ is not changed by $P_{x_1}'$ either, because $\hat x_2\circ P_{x_1}'=\hat x_2$. We go on like this. If it does not end, we get pure states $x_1,x_2,\dots$ that exclude one another, with $\lambda_n=h(x_n)$ and $|h-\sum_{i\le n}\lambda_i\hat x_i|\le|\lambda_{n+1}|$ on $B$. Let $z\in B$ be a limit point of the $x_n$. For every pure state $p$ we have $\sum\hat p(x_n)=\sum\hat x_n(p)\le1$, so $\hat p(z)=0$. The $s\in B$ with $\hat p(s)=0$ for all pure states $p$ are a compact face of $B$ that contains no pure state. So $z=0$. Hence $x_n\to0$ and $\lambda_n=h(x_n)\to0$. So in any case
+\begin{equation}\label{e:forms}
+h=\sum\lambda_i\hat x_i\quad\text{uniformly on }B,\qquad\lambda_i=h(x_i),
+\end{equation}
+with pure states $x_i$ that exclude one another.
+
+(ii) \emph{The Hilbert space.} If $\hat x(v)=0$ for all pure states $x$, then $h(v)=0$ for all continuous linear forms $h$ by \eqref{e:forms}, and so $v=0$. Let $D$ be the span of the pure states. For $a=\sum\alpha_jy_j$ in $D$ let $\hat a=\sum\alpha_j\hat y_j$. By (S), $\hat a(z)=\hat z(a)$ for all pure states $z$. So $\hat a$ depends on $a$ only, because by \eqref{e:forms} a form that is $0$ at all pure states is $0$. Hence $\lin{a,b}=\hat a(b)$ is a symmetric bilinear form on $D$. For $\hat a$ in the place of $h$ we have $\lambda_i=\hat a(x_i)=\hat x_i(a)$, and so $\lin{a,a}=\sum\lambda_i\hat x_i(a)=\sum\lambda_i^2$. If this is $0$, then $\hat a=0$ and $a=0$. Let $H$ be the completion of $D$. For $a\in D$ and $s\in B$ the number $|\hat a(s)|$ is at most the greatest value of $|\hat a(z)|=|\lin{a,z}|$ for pure states $z$, and so at most $|a|$. So $\hat a(s)=\lin{a,s'}$ with a vector $s'\in H$ of length at most $1$. This gives a linear map of $V$ into $H$. It is the identity on $D$, and it is injective, as we have seen. So we can take $V$ for a subspace of $H$, with $\hat x=\lin{x,\cdot\,}$ and $|v|\le u(v)$ for $v\in\V$.
+
+For every $a\in H$ the form $\lin{a,\cdot\,}$ is on $B$ a uniform limit of forms $\hat a_n$ with $a_n\in D$, so it is continuous there. The $x_i$ in \eqref{e:forms} for this form are orthonormal, and both sides of
+\begin{equation}\label{e:expand}
+a=\sum\lin{a,x_i}x_i
+\end{equation}
+have the same scalar products with all pure states. As $D$ is dense in $H$, \eqref{e:expand} holds.
+
+(iii) \emph{The cone and the function $m$.} For $a,b\in\V$ we have $\lin{a,b}=\sum\hat x_i(a)\hat x_i(b)\ge0$ by \eqref{e:expand}. Conversely, if $\lin{a,b}\ge0$ for all $b\in\V$, then the coefficients in \eqref{e:expand} are $\ge0$, and $a\in C$. So $C$ is self-dual. For $a\in C$ let $m(a)$ be the supremum of the sums $\sum_{p\in F}\lin{p,a}$ over all finite sets $F$ of pure states that exclude one another. This function is lower semicontinuous, and $m\le u$ on $\V$ by (i). In \eqref{e:expand} let $\lambda_i=\lin{a,x_i}$. Then $m(a)=\sum\lambda_i$, because $\sum_{p\in F}\lin{p,a}=\sum_i\lambda_i\sum_{p\in F}\hat p(x_i)\le\sum\lambda_i$. So $m(a)\ge|a|$. If $m(a)<\infty$, then the partial sums of \eqref{e:expand} are in the compact set $m(a)B$. A limit point $s$ of them in the topology of (K) has $\hat p(s)=\lin{p,a}$ for all pure states $p$. So $a=s\in\V$ and $u(a)\le m(a)$. Hence the $a\in C$ with $m(a)<\infty$ are those of $\V$, and $m=u$ on $\V$. So $m$ is additive; if $m(a)$ or $m(b)$ is $\infty$, then so is $m(a+b)$, because it is not smaller. If $a\ne0$, then some $\lambda_i>0$, and $a-\lambda_ix_i\in C$.
+
+(iv) \emph{The filters.} The pure states of $C$ and $m$ are those of $\V$ and $u$. If $a\in C$ is orthogonal to $x$, then $x$ excludes all $x_i$ in \eqref{e:expand} with $\lambda_i>0$. So the pure states that $x$ excludes span a dense subspace of $V_x$. Let $v\in\V$. Then $P_x'v$ is in $\V$ and orthogonal to $x$, and $\lin{p,P_x'v}=\lin{p,v}$ for all pure states $p$ that $x$ excludes. So $P_x'v=T_xv$. Hence $T_xC\subset C$, and \eqref{e:mass} is $u\circ P_x'=u-\hat x$.
+\end{proof}
+
+The following lemma takes the place of \eqref{e:spec} in the proof of Theorem~\ref{t:hilbert}.
+
+\begin{lemma}\label{l:split}
+Let the assumptions of Theorem~{\rm\ref{t:hilbert}} hold, and let $v\in H$ with $-v\notin C$. The greatest value $\lambda$ of $\lin{v,\cdot\,}$ on $B$ is positive, and it is taken at a pure state. If it is taken at the pure state $x$, then $v=\lambda x+r-w$, where $r$ and $w$ are in $C$ and orthogonal to $x$ and to one another. If $v\in C$, then $w=0$ and $r=T_xv$.
+\end{lemma}
+
+So every state $v$ that is not pure is a mixture of two states that exclude one another, one of which is pure: $v=\lambda x+T_xv$ with $0<\lambda<1$ and $m(T_xv)=1-\lambda$.
+
+\begin{proof}
+We write $g\le v$ for $v-g\in C$. Every vector of $H$ is the difference of two orthogonal vectors of $C$, since $C$ is self-dual; the former of them is the point of $C$ that is closest to it.
+
+(a) The set $B$ is convex, closed and bounded, so it is weakly compact. Its extreme points are $0$ and the pure states. So a form $\lin{v,\cdot\,}$ with a positive value on $B$ is greatest at a pure state. For $v\ne0$ in $C$ there is such a value: if $0\ne g\le v$ and $m(g)<\infty$, then $\lin{v,g}\ge|g|^2$.
+
+(b) \emph{Every $v\in C$ is a limit of vectors $g_n\in C$ with $g_n\le v$ and $m(g_n)<\infty$.} Let $g_0=0$, and let $g_{n+1}-g_n$ be a vector of $C$ below $v-g_n$ with $m(g_{n+1}-g_n)<\infty$ that has at least half of the length that is possible. For $k\ge n$ we have $|g_k-g_n|^2\le|g_k|^2-|g_n|^2$ and $|g_k|\le|v|$. So the $g_n$ converge. If the limit were not $v$, there would be some $g\ne0$ in $C$ with $m(g)<\infty$ and $g\le v-g_n$ for all $n$, and no step would be shorter than $\frac12|g|$.
+
+(c) \emph{Let $b\ne0$ and $w$ be orthogonal vectors of $C$. If $\lin{b,\cdot\,}$ is greatest on $B$ at the pure state $z$, then $w$ is orthogonal to $z$.} Let $\mu$ be the greatest value. If $w$ is a pure state, then $T_wb=b$, and $\mu=\lin{b,T_wz}\le\mu\,m(T_wz)=\mu\,(1-\lin{w,z})$ by \eqref{e:mass}. So $\lin{w,z}=0$. The $s\in B$ with $\lin{b,s}=0$ are a weakly compact face of $B$, so this face is the closed convex hull of $0$ and of pure states, and $z$ is orthogonal to it. For any $w$ we now use (b).
+
+(d) Let $v\ne0$ be in $C$, let $\lin{v,\cdot\,}$ be greatest on $B$ at the pure state $x$, and let $v-T_xv=b-w$ with orthogonal vectors $b$ and $w$ of $C$. Then $\lin{b,x}=\lambda+\lin{w,x}>0$. If $\lin{b,\cdot\,}$ is greatest on $B$ at the pure state $z$, then $\lin{w,z}=0$ by (c), and
+\[\lambda+\lin{w,x}=\lin{b,x}\le\lin{b,z}=\lin{v-T_xv,z}\le\lin{v,z}\le\lambda .\]
+So $\lin{w,x}=0$ and $T_xw=w$. Hence $-|w|^2=\lin{v-T_xv,T_xw}=0$. So $b=v-T_xv$ is in $C$, and $T_xb=0$. If $g\in C$, $g\le b$ and $m(g)<\infty$, then $T_xg=0$, and $\lin{x,g}=m(g)\ge|g|$ by \eqref{e:mass}. So $g$ is a multiple of $x$. By (b), $b$ is one, too, and $b=\lambda x$.
+
+(e) Let $v=v_+-v_-$ with orthogonal vectors of $C$, where $v_+\ne0$. By (c), $v_-$ is orthogonal to the pure states at which $\lin{v_+,\cdot\,}$ is greatest. So $\lin{v,\cdot\,}$ and $\lin{v_+,\cdot\,}$ have the same greatest value on $B$, and if $\lin{v,\cdot\,}$ takes it at $x$, then $\lin{v_+,\cdot\,}$ takes it there, and $\lin{v_-,x}=0$. By (d), $v_+=\lambda x+T_xv_+$, and we put $r=T_xv_+$ and $w=v_-$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~{\rm\ref{t:hilbert}}]
+(i) The proofs of \eqref{e:mono}, of Lemma~\ref{l:tangent} and of Proposition~\ref{p:three} remain valid, with $m$ for $\lin{1,\cdot\,}$, with Lemma~\ref{l:split} for \eqref{e:spec} and with $V_x$ for $K_x$. Only the limit points of $r/\delta$ and $w/\delta$ are now weak ones. They are in $C$ and orthogonal to $x$, because $s\to x$ in the norm. So $\lin{f,r}$ and $\lin{f,w}$ are $o(\delta)$ as before, this bounds $|r|^2$ and $|w|^2$, and $s=x+\delta f+o(\delta)$ holds in the norm. That $\lin{x_1+x_2+x_3,s}\le1$ for all states $s$ follows from \eqref{e:mass}.
+
+(ii) \emph{Frames.} A frame is now a maximal set of pure states $x_i$ that exclude one another. It can be infinite. By Zorn's lemma every set of pure states that exclude one another is part of a frame. The projections $T_i=T_{x_i}$ commute as before. For a set $J$ of indices let $T_J$ be the projection on the intersection of the $V_{x_j}$ with $j\in J$. It is the strong limit of the products of finitely many $T_j$, so $T_JC\subset C$. If $J$ contains all indices, then $T_J=0$: a vector $w\ne0$ of $T_JC$ would be orthogonal to all $x_i$, and by (c) there would be one more pure state with this property. If $J$ contains all indices except $i$, then $T_iw=0$ for all $w\in T_JC$, and $w$ is a multiple of $x_i$, as we have seen in (d). So $T_JH=\R x_i$.
+
+Let $N_{ij}$ be the space on which $T_i$ and $T_j$ are $0$. By Proposition~\ref{p:three} for $f-T_kf$ with $f\in N_{ij}$, all other $T_k$ are $1$ there. The $x_i$ and the $N_{ij}$ are orthogonal to one another. If $f$ is orthogonal to all of them, then $(1-T_i)(1-T_j)f=0$ for all $j\ne i$. So $(1-T_i)f$ is a multiple of $x_i$, and it is $0$, because it is orthogonal to $x_i$. As this holds for all $i$, we get $f=0$. So \eqref{e:peirce} holds as an orthogonal sum of Hilbert spaces.
+
+(iii) \emph{The purity.} Let $x$ be a member of the frame and $y=\sum p_ix_i+\sum y_{ij}$. For $i\ne j$ let $J$ contain all other indices, and let $z=T_Jy=p_ix_i+p_jx_j+y_{ij}$. By \eqref{e:mass} the products of finitely many $T_k$ take $y$ to vectors with $m\le1$, so $m(z)\le1$, because $m$ is lower semicontinuous. Also $T_iT_jz=0$. So $m(z)=p_i+p_j$ by \eqref{e:mass}, and $|y_{ij}|^2\le2p_ip_j$ as before. Again by \eqref{e:mass}, $\sum p_i\le1$. The rest is the same as in the proof of Theorem~\ref{t:pure}; that $\sum p_i=1$ comes out.
+
+(iv) \emph{The product.} The proof of $x+y_x=y+x_y$ remains valid: if a state $s$ is orthogonal to all members of the frame except $x$ and $y_x$, then $T_{y_x}T_xs=0$, and $\lin{x+y_x,s}=1$ by \eqref{e:mass}. Let $L_x$ be as before. On the parts of \eqref{e:peirce} for a frame with $x=x_1$ it is $1$ on $\R x_1$, $\frac12$ on the $N_{1j}$, and $0$ on the others.
+
+For $a\in C$ we apply Lemma~\ref{l:split} to $a$, then to $T_xa$, and so on. By (c) this gives pure states $z_i$ that exclude one another, and numbers $\lambda_i>0$ with $\sum\lambda_i^2\le|a|^2$. So the rests converge. The limit is below all of them, and on $B$ the $n$th rest is at most $\lambda_{n+1}$. As $\lambda_i\to0$, the limit is $0$ by (a), and $a=\sum\lambda_iz_i$. For any $a\in H$ we get such a sum with real $\lambda_i$, by (c) for the two parts of $a$. So the finite sums of multiples of pure states are dense in $H$.
+
+For a finite sum $a=\sum\alpha_ix_i$ of pure states let $L_a=\sum\alpha_iL_{x_i}$. As before, $L_ay=L_ya$ for all pure states $y$. If also $a=\sum\lambda_iz_i$ as above, it follows that $L_ay=\sum\lambda_iL_{z_i}y$. So $L_a$ is $\lambda_i$ on $\R z_i$ and $\frac12(\lambda_i+\lambda_j)$ on the $N_{ij}$ of a frame that contains the $z_i$, with $\lambda_i=0$ for its other members. Hence $|L_a|\le|a|$, and $a\mapsto L_a$ extends to $H$ with these properties. So $a\circ b=L_ab$ is a commutative product, $L_a$ is symmetric, and it commutes with $L_{a\circ a}$, since $a\circ a=\sum\lambda_i^2z_i$. This is in $C$, and $m(a\circ a)=\sum\lambda_i^2=|a|^2$, because $m$ is additive and lower semicontinuous. Conversely, if $v=\sum\lambda_iz_i$ is in $C$ and $m(v)=\sum\lambda_i<\infty$, then $v$ is the square of $\sum\lambda_i^{1/2}z_i$. By (b) these $v$ are dense in $C$.
+\end{proof}
+
+\section{Symmetry is needed}\label{s:needed}
+
+Here is a convex set with a self-dual cone in which every face has a filter and the transition probabilities are not symmetric. Some of its filters leave a mixture of a pure state.
+
+Let $d\ge3$, and let $V$ consist of the pairs $(a,t)$ of a Hermitian matrix $a$ of $\C^d$ and a real number $t$, with $u(a,t)=\tr a$. For $a\ge0$ let $h(a)=\sqrt d\,(\det a)^{1/d}$, and let $\V$ consist of the $(a,t)$ with $a\ge0$ and $|t|\le h(a)$. By the inequality of the means $\tr ab\ge h(a)h(b)$, with equality for $b=a^{-1}$ if $a$ is invertible. It follows that $\V$ satisfies (A) for the scalar product $\tr ab+tt'$. The pure states are the $(p,0)$ with a projection $p$ of rank one and the $(a,\pm h(a))$ with an invertible $a$ of trace $1$.
+
+All of them have filters. For $x=(p,0)$ they are $P_x(a,t)=(pap,0)$ and $P_x'(a,t)=((1-p)a(1-p),0)$. For $x=(a,h(a))$ let $c$ be the number between $0$ and the least eigenvalue of $a$ with $c^d=\det(a-c)$. Then
+\begin{equation}\label{e:w}
+w=\bigl(1-ca^{-1},\,c\,h(a^{-1})\bigr)\qquad\text{and}\qquad1-w=\bigl(ca^{-1},\,-c\,h(a^{-1})\bigr)
+\end{equation}
+are on the boundary of $\V$, where $1=(1,0)$. The only state orthogonal to $1-w$ is $x$, and the only one orthogonal to $w$ is some $x'$. So $P_xv=\lin{w,v}x$ and $P_x'v=\lin{1-w,v}x'$ are complementary filters. The same holds for $(a,-h(a))$. The other faces are the sets of the $(b,0)$ with $b=pbp$ for a projection $p\ne0,1$, and they have filters by the same formula as $(p,0)$.
+
+But if $x=(p,0)$ with $p$ of rank one and $y=(a,h(a))$, then $P_x'y$ is not a multiple of a pure state, since $(1-p)a(1-p)$ has the rank $d-1\ge2$. The transition probabilities are not symmetric: for $a=1/d$ they are $\frac1d$ and $\frac12$. The cone is self-dual, but (B) fails: the state $(1/d,1/\sqrt d)$ has the square length $2/d$. Lemma~\ref{l:tangent} fails with it. The state at which $\lin{x+\delta(0,1),\cdot\,}$ is greatest moves away from $x=(p,0)$ only by a distance of the order $\delta^{d-1}$.
+
+So filters and a self-dual cone are not enough. Barnum and Hilgert take the two together to be equivalent to filters with symmetric transition probabilities, and they ask whether there are such state spaces beyond the Jordan algebras \cite[\S10.3.3]{BH}. With filters and a self-dual cone there are. With filters and (S) there are none, by Theorem~\ref{t:jordan}.
+
+Diagonal matrices $a$ are enough for all this. For $d=3$ the set $K$ is then a triangle that is thickened to a pillow. Its center is the mean of the three corners, and also the mean of the two poles $(1/3,\pm1/\sqrt3)$. So it has two spectra, $\frac13,\frac13,\frac13$ and $\frac12,\frac12$. Barnum, Barrett, Krumm and M\"uller wished to know whether a pillow like this has a self-dual cone \cite[p.~49]{BBKM}. With this thickness it has. The cone is even perfect, that is, all its faces are self-dual in their spans. The lattice of its faces is orthomodular and not modular; a self-dual cone with this property was given by Barker \cite{Ba}.
+
+\section{Relation to earlier work}\label{s:prior}
+
+\emph{Convex sets.} The theorem of Alfsen and Shultz holds in infinite dimension, too, with further conditions \cite{AS}; similar results for finite dimension are due to Gunson and to Guz, see \cite[Section~IV]{BMU}. Araki's filters are weaker by definition, but they lead to the same cones. According to \cite[pp.~66--67]{Ar2} his two postulates, a filter for every face and symmetric transition probabilities, hold if and only if $V$ has a scalar product with four properties. One of them is that every nonempty face of $\V$ is self-dual in its span, which gives (A) and (C), and another one is (B). In \cite{BBKM} such systems are called \emph{perfect}, and Theorem~6.1 there corresponds to Lemma~\ref{l:cone}. Barnum and Hilgert characterize the simple Euclidean Jordan algebras and the simplices by two other properties, spectrality and strong symmetry \cite{BH}. Fei has recently characterized the state spaces of the Euclidean Jordan algebras by a property of the greatest Fisher information at every interior point \cite{Fe}.
+
+\emph{Another symmetry.} Ayupov and Yadgorov assume that for every filter $P$ the map $2P+2P'-1$ takes the convex set to itself. With this property a compact convex set is the state space of a JB-algebra if and only if it is strongly spectral, and no assumption on the lattice of the faces is needed \cite{AY}. For self-dual cones in finite dimension there is a theorem of Ayupov, Iochum and Yadgorov in which this lattice is modular \cite{AIY}. Such a map is a symmetry of the whole set, while (S) only compares two numbers. By Theorem~\ref{t:jordan} the sets with (F) and (S) have this symmetry, too, but we know no direct way from (S) to it.
+
+\emph{Cones in a Hilbert space.} A Jordan algebra with a complete scalar product as in Theorem~\ref{t:infinite} is called a JH-algebra. The connection between Jordan algebras with a trace and cones in a Hilbert space of infinite dimension goes back to Janssen \cite{Ja}. In infinite dimension the characterizations that we know assume that the cone is homogeneous. By a theorem of Chu, the self-dual cones whose interior is not empty and homogeneous belong to the JH-algebras with a unit \cite{Ch}. With the facial homogeneity of Connes \cite{Co} and a trace vector Bellissard and Iochum characterize the cones of the Jordan algebras with a finite trace \cite{BI}, and Iochum treats all JBW-algebras and also traces on a self-dual cone \cite{Io}. In Theorem~\ref{t:hilbert} homogeneity is not assumed.
+
+\emph{Interference.} That three ways interfere only in pairs was singled out by Sorkin \cite{So}. By Proposition~\ref{p:three} the state spaces with (F) and (S) have no third-order interference. For Barnum, M\"uller and Ududec its absence is a postulate. Under spectrality and strong symmetry they show that it is equivalent to the purity \cite[Proposition~29]{BMU}, and our way from \eqref{e:peirce} to Theorem~\ref{t:pure} is theirs. Niestegge also uses it on his way to Jordan algebras, and the operators $L_x$ in the proof of Theorem~\ref{t:jordan} are his \cite[(11)]{Ni}. For state spaces with filters and symmetric transition probabilities the purity is known to be equivalent to the covering property of the lattice of the faces \cite[p.~16]{BMU}. So this lattice always has it.
+
+\emph{Entropy.} Barnum, Barrett, Krumm and M\"uller study entropy under filters, symmetry and unique spectra. They suspect that a thermodynamics can be developed for systems whose interference is not that of quantum theory \cite[p.~54]{BBKM}. Such systems have to violate one of these assumptions. The spectra are always unique, so the answer to Question~4 of \cite{BBKM} is yes for the systems that are called perfect there. It is not enough that the cone is perfect, as the pillow in Section~\ref{s:needed} shows. Perfectly distinguishable pure states exclude one another: if $a$ and $1-a$ are in $\V$ and $\lin{a,x}=1$, then $1-a\in V_x$, so $a-x=T_xa\in\V$, and $\lin{a,y}=0$ implies $\lin{x,y}=0$. So they belong to a frame. And if $\sum\lambda_ix_i=\sum\mu_jy_j$ with two frames, then the matrix $\lin{x_i,y_j}$ is doubly stochastic and $\sum\lin{x_i,y_j}(\lambda_i-\mu_j)^2=0$, so the $\lambda_i$ and the $\mu_j$ are the same numbers.
+
+\emph{The chain law.} In \cite[Section~5]{He1} the chain law is derived from the projection postulate of Cassinelli and Lahti \cite{CL}, which contains the assumption that filters take pure states to multiples of pure states. By Theorem~\ref{t:pure} filters and symmetric transition probabilities are enough for it. In \cite[Corollary~8]{He2} the simple Euclidean Jordan algebras of rank at least three are characterized by axioms of \cite{CL} that contain this assumption and not the symmetry. Theorem~\ref{t:jordan} is the counterpart, for every rank. In \cite{He5} every state has a question of its own, and so no answer leaves a mixture. Here a filter could leave a mixture, but it does not.
+
+\section{Conclusion}
+
+A filter that leaves pure states pure keeps what is known about a system as complete as it was. In quantum theory this is a property of the projections, and in the theory of convex sets it has been an assumption. It follows from two others: every pure state has a filter, and the transition probabilities are symmetric. In infinite dimension a condition of compactness is added. The proof rests on one comparison. Three pure states that exclude one another cannot all move in the same direction, because the probabilities that they lose are not enough for the ones that they need.
+
+In the companion papers \cite{He1,He2,He5} the chain law is a condition. For state spaces with filters and symmetric transition probabilities it is a theorem, and from rank three on it says no more and no less than this symmetry.
+
+The following is open. (i) The condition (K) cannot be dropped, as two examples in Section~\ref{s:infinite} show. In one of them there are states that are not mixtures of pure states, and in the other the cone is not closed. We do not know whether filters leave pure states pure if $V$ is complete and $\V$ closed in the base norm, which is given by the convex hull of $K$ and $-K$, and if every state is a mixture, perhaps an infinite one, of pure states. (ii) The transition probabilities have to be symmetric exactly. We do not know how far a state space can be from that of a Jordan algebra if they are symmetric up to a small error. (iii) Noisy filters are not treated.
+
+\section*{Statements and Declarations}
+
+\paragraph{Funding} The author received no funding for this work.
+
+\paragraph{Competing interests} The author has no relevant financial or non-financial interests to disclose.
+
+\paragraph{Data availability} Data sharing is not applicable, as no datasets were generated or analysed.
+
+\paragraph{Code availability} The script \texttt{filters\_check.py} checks lemmas and formulas of Sections~\ref{s:cone} to~\ref{s:chain} and~\ref{s:prior} and the examples of Sections~\ref{s:infinite} and~\ref{s:needed} in exact arithmetic; no proof depends on it. It is an ancillary file of the paper, in the folder \texttt{anc} of \url{https://github.com/ajhewitt/chain-law-pure}.
+
+\paragraph{Use of AI tools} The author used Claude Opus 5.6 (Anthropic) throughout this work: to explore definitions, to draft and check proofs, to write and run the script, to search the literature, and to edit the text. ChatGPT with the model GPT-6.3 Astra (OpenAI) was used in a more limited way, for notes on some of the proofs. The author checked the mathematics and takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem[AS78]{AS78} E.~M.~Alfsen and F.~W.~Shultz, \emph{State spaces of Jordan algebras}, Acta Math. \textbf{140} (1978), 155--190. \href{https://doi.org/10.1007/BF02392307}{doi:10.1007/BF02392307}.
+\bibitem[AS]{AS} E.~M.~Alfsen and F.~W.~Shultz, \emph{Geometry of State Spaces of Operator Algebras}, Birkh\"auser, Boston, 2003. \href{https://doi.org/10.1007/978-1-4612-0019-2}{doi:10.1007/978-1-4612-0019-2}.
+\bibitem[AOU]{AOU} H.~Arai, K.~Ono and S.~Umekawa, \emph{Entropic derivations of composition rule, spectrality, and quantum theory from intersubjective observables}, preprint (2026). \href{https://arxiv.org/abs/2612.11629}{arXiv:2612.11629}.
+\bibitem[Ar]{Ar} H.~Araki, \emph{On a characterization of the state space of quantum mechanics}, Comm. Math. Phys. \textbf{75} (1980), 1--24. \href{https://doi.org/10.1007/BF01962588}{doi:10.1007/BF01962588}.
+\bibitem[Ar2]{Ar2} H.~Araki, \emph{A characterization of the state space of quantum mechanics}, Recherche Coop\'erative sur Programme n\textsuperscript{o}~25 \textbf{28} (1980), 59--67. \url{https://www.numdam.org/item/RCP25_1980__28__59_0/}.
+\bibitem[AIY]{AIY} Sh.~A.~Ayupov, B.~Iochum and N.~Zh.~Yadgorov, \emph{Symmetry versus facial homogeneity for self-dual cones}, Linear Algebra Appl. \textbf{142} (1990), 83--89. \href{https://doi.org/10.1016/0024-3795(90)90257-D}{doi:10.1016/0024-3795(90)90257-D}.
+\bibitem[AY]{AY} Sh.~A.~Ayupov and N.~J.~Yadgorov, \emph{Fixed points of reflections of compact convex sets and a characterization of state spaces of Jordan Banach algebras}, preprint (2011). \href{https://arxiv.org/abs/1110.0400}{arXiv:1110.0400}.
+\bibitem[Ba]{Ba} G.~P.~Barker, \emph{Modular face lattices: low dimensional cases}, Rocky Mountain J. Math. \textbf{11} (1981), 435--440. \href{https://doi.org/10.1216/RMJ-1981-11-3-435}{doi:10.1216/RMJ-1981-11-3-435}.
+\bibitem[BBKM]{BBKM} H.~Barnum, J.~Barrett, M.~Krumm and M.~P.~M\"uller, \emph{Entropy, majorization and thermodynamics in general probabilistic theories}, Electron. Proc. Theor. Comput. Sci. \textbf{195} (2015), 43--58. \href{https://doi.org/10.4204/EPTCS.195.4}{doi:10.4204/EPTCS.195.4}.
+\bibitem[BH]{BH} H.~Barnum and J.~Hilgert, \emph{Spectral properties of convex bodies}, J. Lie Theory \textbf{30} (2020), 315--344. \href{https://doi.org/10.5802/jolt.1118}{doi:10.5802/jolt.1118}. (Cited from the longer preprint \emph{Strongly symmetric spectral convex bodies are Jordan algebra state spaces}, \href{https://arxiv.org/abs/1904.03753}{arXiv:1904.03753}.)
+\bibitem[BMU]{BMU} H.~Barnum, M.~P.~M\"uller and C.~Ududec, \emph{Higher-order interference and single-system postulates characterizing quantum theory}, New J. Phys. \textbf{16} (2014), 123029. \href{https://doi.org/10.1088/1367-2630/16/12/123029}{doi:10.1088/1367-2630/16/12/123029}. (Cited from the arXiv version, \href{https://arxiv.org/abs/1403.4147}{arXiv:1403.4147}.)
+\bibitem[BI]{BI} J.~Bellissard and B.~Iochum, \emph{Homogeneous self dual cones versus Jordan algebras. The theory revisited}, Ann. Inst. Fourier (Grenoble) \textbf{28} (1978), no.~1, 27--67. \href{https://doi.org/10.5802/aif.680}{doi:10.5802/aif.680}.
+\bibitem[CL]{CL} G.~Cassinelli and P.~Lahti, \emph{An axiomatic basis for quantum mechanics}, Found. Phys. \textbf{46} (2016), 1341--1373. \href{https://doi.org/10.1007/s10701-016-0022-y}{doi:10.1007/s10701-016-0022-y}.
+\bibitem[Ch]{Ch} C.-H.~Chu, \emph{Infinite dimensional Jordan algebras and symmetric cones}, J. Algebra \textbf{491} (2017), 357--371. \href{https://doi.org/10.1016/j.jalgebra.2017.08.017}{doi:10.1016/j.jalgebra.2017.08.017}.
+\bibitem[Co]{Co} A.~Connes, \emph{Caract\'erisation des espaces vectoriels ordonn\'es sous-jacents aux alg\`ebres de von Neumann}, Ann. Inst. Fourier (Grenoble) \textbf{24} (1974), no.~4, 121--155. \href{https://doi.org/10.5802/aif.534}{doi:10.5802/aif.534}.
+\bibitem[FK]{FK} J.~Faraut and A.~Kor\'anyi, \emph{Analysis on Symmetric Cones}, Oxford Mathematical Monographs, Clarendon Press, Oxford, 1994. \href{https://doi.org/10.1093/oso/9780198534778.001.0001}{doi:10.1093/oso/9780198534778.001.0001}.
+\bibitem[Fe]{Fe} F.~D.~Fei, \emph{Classification of convex Baran bodies by Euclidean Jordan algebras}, preprint (2026). \url{https://www.alphaxiv.org/abs/2612.convex-baran-bodies-jordan-algebras}.
+\bibitem[He1]{He1} A.~Hewitt, \emph{Transition probabilities with the chain law fix the scalars of a Hermitian space}, preprint (2026), version~2.2, \href{https://doi.org/10.5281/zenodo.25502796}{doi:10.5281/\allowbreak zenodo.25502796}; all versions, \href{https://doi.org/10.5281/zenodo.25033266}{doi:10.5281/\allowbreak zenodo.25033266}; \url{https://github.com/ajhewitt/chain-law-hermitian}.
+\bibitem[He2]{He2} A.~Hewitt, \emph{Transition probabilities on orthocomplemented projective planes}, preprint (2026), version~2.2, \href{https://doi.org/10.5281/zenodo.25395097}{doi:10.5281/\allowbreak zenodo.25395097}; all versions, \href{https://doi.org/10.5281/zenodo.25033319}{doi:10.5281/\allowbreak zenodo.25033319}; \url{https://github.com/ajhewitt/chain-law-planes}.
+\bibitem[He5]{He5} A.~Hewitt, \emph{Quantum kinematics from sequences of answers}, preprint (2026), version~1.0; all versions, \href{https://doi.org/10.5281/zenodo.25580797}{doi:10.5281/\allowbreak zenodo.25580797}; \url{https://github.com/ajhewitt/chain-law-kinematics}.
+\bibitem[Io]{Io} B.~Iochum, \emph{C\^ones autopolaires et alg\`ebres de Jordan}, Lecture Notes in Mathematics \textbf{1049}, Springer, Berlin, 1984. \href{https://doi.org/10.1007/BFb0071358}{doi:10.1007/BFb0071358}.
+\bibitem[Ja]{Ja} G.~Janssen, \emph{Formal-reelle Jordanalgebren unendlicher Dimension und verallgemeinerte Positivit\"atsbereiche}, J. Reine Angew. Math. \textbf{249} (1971), 173--200. \href{https://doi.org/10.1515/crll.1971.249.173}{doi:10.1515/crll.1971.249.173}.
+\bibitem[Ni]{Ni} G.~Niestegge, \emph{Conditional probability, three-slit experiments, and the Jordan algebra structure of quantum mechanics}, Adv. Math. Phys. \textbf{2012} (2012), 156573. \href{https://doi.org/10.1155/2012/156573}{doi:10.1155/2012/156573}.
+\bibitem[Ni24]{Ni24} G.~Niestegge, \emph{Quantum transition probability in convex sets and self-dual cones}, Proc. R. Soc. A \textbf{480} (2024), 20230941. \href{https://doi.org/10.1098/rspa.2023.0941}{doi:10.1098/rspa.2023.0941}.
+\bibitem[So]{So} R.~D.~Sorkin, \emph{Quantum mechanics as quantum measure theory}, Modern Phys. Lett. A \textbf{9} (1994), 3119--3127. \href{https://doi.org/10.1142/S021773239400294X}{doi:10.1142/S021773239400294X}.
+\end{thebibliography}
+
+\end{document}

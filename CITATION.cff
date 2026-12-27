@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Filters leave pure states pure"
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/ajhewitt/chain-law-pure"
+authors:
+  - family-names: Hewitt
+    given-names: Alastair
+    affiliation: "antÉ – Institute for Research in Anticipatory Systems"
+    email: hewitt@ante.institute
+    orcid: "https://orcid.org/0009-0005-0373-993X"
+keywords:
+  - filter
+  - pure state
+  - transition probability
+  - chain law
+  - Jordan algebra
+  - self-dual cone
+preferred-citation:
+  type: article
+  title: "Filters leave pure states pure"
+  status: preprint
+  year: 2026
+  authors:
+    - family-names: Hewitt
+      given-names: Alastair
+      orcid: "https://orcid.org/0009-0005-0373-993X"

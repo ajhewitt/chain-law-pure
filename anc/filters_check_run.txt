@@ -1,0 +1,81 @@
+Run: 2026-12-27 14:28 UTC, Python 3.13.18 (standard library only)
+
+$ python3 -I -B filters_check.py
+PASS A1 P_x and P_x' are filters, and u(P_x y) + u(P_x' y) = 1, 7 spaces, 12 times each
+PASS A2 P_x' is the orthogonal projection on the span of the states that x excludes, 7 spaces
+PASS A3 Lemma 4(b) and (3.1): frames, the greatest value of a linear form, and the length
+PASS A4 (3.2) for vectors g of the cone that are orthogonal to x, 7 spaces, 36 times each
+PASS A5 Lemma 6: the T of exclusive states commute, and their product takes 1 to 1 - x - y
+PASS B1 Lemma 7: the greatest value of <x + delta f, .> is at s, the estimates in the proof, and the distance from s to x + delta f, 7 spaces
+PASS C1 the inequality in the proof of Proposition 8, 6 spaces, 25 triples each
+PASS C2 Proposition 8: T_1 f = T_2 f = T_3 f = 0 only for f = 0, 6 spaces
+PASS C3 (5.1): the dimensions of the N_ij and of the lines through the x_i add to that of V, 7 spaces
+PASS D1 Theorem 1: P_x' y is a positive multiple of a pure state, 7 spaces, 36 times each
+PASS D2 the parts of a pure state y in (5.1) add to y, and |y_ij|^2 = 2 p_i p_j
+PASS D3 x + y_x = y + x_y, and what y leaves of the sum is a pure state that y excludes
+PASS D4 Theorem 2: x.v = (v + P_x v - P_x' v)/2 for all v in V
+PASS D5 the unit, the symmetry of L_a, the square and the trace of a, and the Jordan identity
+PASS D6 Lemma 9: complementary filters for a face, which leave pure states pure
+PASS E1 Lemma 10: P_G P_F = P_G for G in F, 6 spaces, 20 times each
+PASS E2 (2.2): p(x, G) = p(x, F) p(x_F, G) for G in F, with a pure state x_F
+PASS F1 unique spectra: the matrix of two frames, and the square of the length of a difference
+PASS G1 tr ab >= h(a) h(b), with equality for b = a^-1, 12 pairs
+PASS G2 (10.1): w and 1 - w are on the boundary and orthogonal to x' and x, 12 pure states
+PASS G3 what the filter P_x' for x = (p, 0) leaves of a pure state has rank d - 1, 12 cases
+PASS G4 for a = 1/d the transition probabilities are 1/d and 1/2
+PASS G5 the pure state (1/d, 1/sqrt(d)) has the square length 2/d
+PASS G6 the state at which <x + delta (0, 1), .> is greatest, and its distance from x, of the order delta^3
+PASS G7 the pillow: self-dual, 240 pairs, and its center has the spectra 1/3, 1/3, 1/3 and 1/2, 1/2
+PASS H1 the thickened disc of Section 9: filters, (S), and a filter that leaves a mixture, 300 vectors
+PASS H2 the cone of dimension five of Section 9: 16 frames, and what P_x' leaves of a state of another frame
+
+27 checks, 0 failed
+exit code 0
+
+$ python3 -I -B filters_check.py --mutate
+PASS A1 P_x and P_x' are filters, and u(P_x y) + u(P_x' y) = 1, 7 spaces, 12 times each
+PASS A2 P_x' is the orthogonal projection on the span of the states that x excludes, 7 spaces
+PASS A3 Lemma 4(b) and (3.1): frames, the greatest value of a linear form, and the length
+PASS A4 (3.2) for vectors g of the cone that are orthogonal to x, 7 spaces, 36 times each
+PASS A5 Lemma 6: the T of exclusive states commute, and their product takes 1 to 1 - x - y
+PASS B1 Lemma 7: the greatest value of <x + delta f, .> is at s, the estimates in the proof, and the distance from s to x + delta f, 7 spaces
+PASS C1 the inequality in the proof of Proposition 8, 6 spaces, 25 triples each
+PASS C2 Proposition 8: T_1 f = T_2 f = T_3 f = 0 only for f = 0, 6 spaces
+PASS C3 (5.1): the dimensions of the N_ij and of the lines through the x_i add to that of V, 7 spaces
+PASS D1 Theorem 1: P_x' y is a positive multiple of a pure state, 7 spaces, 36 times each
+PASS D2 the parts of a pure state y in (5.1) add to y, and |y_ij|^2 = 2 p_i p_j
+PASS D3 x + y_x = y + x_y, and what y leaves of the sum is a pure state that y excludes
+PASS D4 Theorem 2: x.v = (v + P_x v - P_x' v)/2 for all v in V
+PASS D5 the unit, the symmetry of L_a, the square and the trace of a, and the Jordan identity
+PASS D6 Lemma 9: complementary filters for a face, which leave pure states pure
+PASS E1 Lemma 10: P_G P_F = P_G for G in F, 6 spaces, 20 times each
+PASS E2 (2.2): p(x, G) = p(x, F) p(x_F, G) for G in F, with a pure state x_F
+PASS F1 unique spectra: the matrix of two frames, and the square of the length of a difference
+PASS G1 tr ab >= h(a) h(b), with equality for b = a^-1, 12 pairs
+PASS G2 (10.1): w and 1 - w are on the boundary and orthogonal to x' and x, 12 pure states
+PASS G3 what the filter P_x' for x = (p, 0) leaves of a pure state has rank d - 1, 12 cases
+PASS G4 for a = 1/d the transition probabilities are 1/d and 1/2
+PASS G5 the pure state (1/d, 1/sqrt(d)) has the square length 2/d
+PASS G6 the state at which <x + delta (0, 1), .> is greatest, and its distance from x, of the order delta^3
+PASS G7 the pillow: self-dual, 240 pairs, and its center has the spectra 1/3, 1/3, 1/3 and 1/2, 1/2
+PASS H1 the thickened disc of Section 9: filters, (S), and a filter that leaves a mixture, 300 vectors
+PASS H2 the cone of dimension five of Section 9: 16 frames, and what P_x' leaves of a state of another frame
+detected (3.2) with half of the right side
+detected Lemma 6 for states that do not exclude one another
+detected Lemma 7 with s = x + (1/2) delta f + o(delta)
+detected the inequality with 1/4 in the place of 1/2
+detected Proposition 8 for two states
+detected Theorem 1 for P_x + P_x'
+detected |y_ij|^2 = p_i p_j
+detected x - y_x = y - x_y
+detected Theorem 2 without P_x
+detected the chain law for a G that is not in F
+detected G1 with h(a) = (det a)^(1/d)
+detected (S) in the example
+detected (B) in the example
+detected Lemma 7 in the example
+detected H2 for two frames at the same angle
+
+27 checks, 0 failed
+15 altered claims, 0 missed
+exit code 0
