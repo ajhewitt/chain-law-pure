@@ -27,9 +27,10 @@ D  The theorems (Section 6).
      D4  the product in Theorem 2;
      D5  the unit, the symmetry of L_a and the Jordan identity;
      D6  Lemma 9: filters for all faces.
-E  The chain law (Section 7).
-     E1  Lemma 10: P_G P_F = P_G for G in F;
-     E2  (2.2).
+E  The chain law (Sections 2, 6 and 7).
+     E1  Lemma 9: P_G P_F = P_G for G in F;
+     E2  (2.2);
+     E3  (7.1) in Lemma 10, the chain law for the states that a pure state excludes.
 F  The formula behind the unique spectra in Section 11.
 G  The examples of Section 10, for d = 4 over Q(i). The matrices are chosen such that h is rational.
      G1  tr ab >= h(a) h(b), with equality for b = a^-1;
@@ -477,7 +478,7 @@ def part_e(n=20):
             other = sub(add(x[k], x[k + 1]), c)
             ok &= s.noes([c, other] + x[k + 2:], v) == s.noes(x[k:], v)
         return ok
-    check(f"E1 Lemma 10: P_G P_F = P_G for G in F, {len(HIGH)} spaces, {n} times each", everywhere(HIGH, n, e1))
+    check(f"E1 Lemma 9: P_G P_F = P_G for G in F, {len(HIGH)} spaces, {n} times each", everywhere(HIGH, n, e1))
 
     def e2(s, inside=True):
         while True:
@@ -492,6 +493,21 @@ def part_e(n=20):
         return ok and (not inside or s.u(s.noes([z, h], x)) == s.u(v) * s.u(s.noes([z, h], x_f)))
     check("E2 (2.2): p(x, G) = p(x, F) p(x_F, G) for G in F, with a pure state x_F", everywhere(HIGH, n, e2))
     altered("the chain law for a G that is not in F", everywhere(HIGH, n, lambda s: e2(s, False)))
+
+    def e3(s, excluded=True):
+        def p(x, y): return s.u(s.yes(y, x))
+        while True:
+            x, b = s.pure(), s.pure()
+            if x != b:
+                break
+        y = s.away(b) if excluded else s.pure()                          # p(y, b) = 0
+        left = s.no(b, x)
+        x_b = scale(left, 1 / s.u(left))
+        ok = s.ray(x_b) and p(x_b, b) == 0 and p(x, x_b) == 1 - p(x, b) > 0
+        return ok and (p(y, b) == 0 or not excluded) and p(x, y) == p(x, x_b) * p(x_b, y)
+    check(f"E3 (7.1): p(x, y) = p(x, x_b) p(x_b, y) for y that b excludes, {len(SPACES)} spaces, {n} times each",
+          everywhere(SPACES, n, e3))
+    altered("(7.1) for y that b does not exclude", everywhere(SPACES, n, lambda s: e3(s, False)))
 
 
 # ------------------------------------------------------------------ F  unique spectra

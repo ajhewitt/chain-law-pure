@@ -1,4 +1,4 @@
-Run: 2026-12-27 14:28 UTC, Python 3.13.18 (standard library only)
+Run: 2026-12-27 20:48 UTC, Python 3.13.18 (standard library only)
 
 $ python3 -I -B filters_check.py
 PASS A1 P_x and P_x' are filters, and u(P_x y) + u(P_x' y) = 1, 7 spaces, 12 times each
@@ -16,8 +16,9 @@ PASS D3 x + y_x = y + x_y, and what y leaves of the sum is a pure state that y e
 PASS D4 Theorem 2: x.v = (v + P_x v - P_x' v)/2 for all v in V
 PASS D5 the unit, the symmetry of L_a, the square and the trace of a, and the Jordan identity
 PASS D6 Lemma 9: complementary filters for a face, which leave pure states pure
-PASS E1 Lemma 10: P_G P_F = P_G for G in F, 6 spaces, 20 times each
+PASS E1 Lemma 9: P_G P_F = P_G for G in F, 6 spaces, 20 times each
 PASS E2 (2.2): p(x, G) = p(x, F) p(x_F, G) for G in F, with a pure state x_F
+PASS E3 (7.1): p(x, y) = p(x, x_b) p(x_b, y) for y that b excludes, 7 spaces, 20 times each
 PASS F1 unique spectra: the matrix of two frames, and the square of the length of a difference
 PASS G1 tr ab >= h(a) h(b), with equality for b = a^-1, 12 pairs
 PASS G2 (10.1): w and 1 - w are on the boundary and orthogonal to x' and x, 12 pure states
@@ -29,7 +30,7 @@ PASS G7 the pillow: self-dual, 240 pairs, and its center has the spectra 1/3, 1/
 PASS H1 the thickened disc of Section 9: filters, (S), and a filter that leaves a mixture, 300 vectors
 PASS H2 the cone of dimension five of Section 9: 16 frames, and what P_x' leaves of a state of another frame
 
-27 checks, 0 failed
+28 checks, 0 failed
 exit code 0
 
 $ python3 -I -B filters_check.py --mutate
@@ -48,8 +49,9 @@ PASS D3 x + y_x = y + x_y, and what y leaves of the sum is a pure state that y e
 PASS D4 Theorem 2: x.v = (v + P_x v - P_x' v)/2 for all v in V
 PASS D5 the unit, the symmetry of L_a, the square and the trace of a, and the Jordan identity
 PASS D6 Lemma 9: complementary filters for a face, which leave pure states pure
-PASS E1 Lemma 10: P_G P_F = P_G for G in F, 6 spaces, 20 times each
+PASS E1 Lemma 9: P_G P_F = P_G for G in F, 6 spaces, 20 times each
 PASS E2 (2.2): p(x, G) = p(x, F) p(x_F, G) for G in F, with a pure state x_F
+PASS E3 (7.1): p(x, y) = p(x, x_b) p(x_b, y) for y that b excludes, 7 spaces, 20 times each
 PASS F1 unique spectra: the matrix of two frames, and the square of the length of a difference
 PASS G1 tr ab >= h(a) h(b), with equality for b = a^-1, 12 pairs
 PASS G2 (10.1): w and 1 - w are on the boundary and orthogonal to x' and x, 12 pure states
@@ -70,12 +72,13 @@ detected |y_ij|^2 = p_i p_j
 detected x - y_x = y - x_y
 detected Theorem 2 without P_x
 detected the chain law for a G that is not in F
+detected (7.1) for y that b does not exclude
 detected G1 with h(a) = (det a)^(1/d)
 detected (S) in the example
 detected (B) in the example
 detected Lemma 7 in the example
 detected H2 for two frames at the same angle
 
-27 checks, 0 failed
-15 altered claims, 0 missed
+28 checks, 0 failed
+16 altered claims, 0 missed
 exit code 0
