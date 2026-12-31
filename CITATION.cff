@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Filters leave pure states pure"
-version: "1.0"
+version: "1.1"
 license: CC-BY-4.0
 repository-code: "https://github.com/ajhewitt/chain-law-pure"
 authors:
@@ -21,7 +21,7 @@ preferred-citation:
   type: article
   title: "Filters leave pure states pure"
   status: preprint
-  year: 2026
+  year: 2027
   authors:
     - family-names: Hewitt
       given-names: Alastair
