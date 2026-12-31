@@ -25,7 +25,7 @@
 \address{ant\'E -- Institute for Research in Anticipatory Systems, Boston, MA, USA}
 \email{hewitt@ante.institute}
 \thanks{ORCID: \href{https://orcid.org/0009-0005-0373-993X}{0009-0005-0373-993X}}
-\date{27 December 2026}
+\date{2 January 2027}
 \subjclass[2020]{Primary 81P16; Secondary 81P10, 17C27, 52A20}
 \keywords{filter, pure state, transition probability, chain law, Jordan algebra, self-dual cone}
 
@@ -378,7 +378,7 @@ But if $x=(p,0)$ with $p$ of rank one and $y=(a,h(a))$, then $P_x'y$ is not a mu
 
 So filters and a self-dual cone are not enough. Barnum and Hilgert take the two together to be equivalent to filters with symmetric transition probabilities, and they ask whether there are such state spaces beyond the Jordan algebras \cite[\S10.3.3]{BH}. With filters and a self-dual cone there are. With filters and (S) there are none, by Theorem~\ref{t:jordan}.
 
-Diagonal matrices $a$ are enough for all this. For $d=3$ the set $K$ is then a triangle that is thickened to a pillow. Its center is the mean of the three corners, and also the mean of the two poles $(1/3,\pm1/\sqrt3)$. So it has two spectra, $\frac13,\frac13,\frac13$ and $\frac12,\frac12$. Barnum, Barrett, Krumm and M\"uller wished to know whether a pillow like this has a self-dual cone \cite[p.~49]{BBKM}. With this thickness it has. The cone is even perfect, that is, all its faces are self-dual in their spans. The lattice of its faces is orthomodular and not modular; a self-dual cone with this property was given by Barker \cite{Ba}.
+Diagonal matrices $a$ are enough for all this. For $d=3$ the set $K$ is then a triangle that is thickened to a pillow. Its center is the mean of the three corners, and also the mean of the two poles $(1/3,\pm1/\sqrt3)$. So it has two spectra, $\frac13,\frac13,\frac13$ and $\frac12,\frac12$. Barnum, Barrett, Krumm and M\"uller wished to know whether a pillow like this has a self-dual cone \cite[p.~49]{BBKM}. With this thickness it has. Up to a stretch the cone over this pillow is a generalized power cone, and it is known in optimization that such cones are self-dual for a suitable scalar product \cite[Section~4.1]{LLLP}. The cone is even perfect, that is, all its faces are self-dual in their spans. The lattice of its faces is orthomodular and not modular; a self-dual cone with this property was given by Barker \cite{Ba}.
 
 \section{Relation to earlier work}\label{s:prior}
 
@@ -412,6 +412,8 @@ The following is open. (i) The condition (K) cannot be dropped, as two examples 
 
 \paragraph{Code availability} The script \texttt{filters\_check.py} checks lemmas and formulas of Sections~\ref{s:cone} to~\ref{s:chain} and~\ref{s:prior} and the examples of Sections~\ref{s:infinite} and~\ref{s:needed} in exact arithmetic; no proof depends on it. It is an ancillary file of the paper, in the folder \texttt{anc} of \url{https://github.com/ajhewitt/chain-law-pure}.
 
+\paragraph{Earlier version} Version~1.0 of this paper was published on 28 December 2026, \href{https://doi.org/10.5281/zenodo.25702843}{doi:10.5281/\allowbreak zenodo.25702843}.
+
 \paragraph{Use of AI tools} The author used Claude Opus 5.6 (Anthropic) throughout this work: to explore definitions, to draft and check proofs, to write and run the script, to search the literature, and to edit the text. A few ideas began with ChatGPT (OpenAI). The author checked the mathematics and takes full responsibility for the content.
 
 \begin{thebibliography}{99}
@@ -432,6 +434,7 @@ The following is open. (i) The condition (K) cannot be dropped, as two examples 
 \bibitem[He2]{He2} A.~Hewitt, \emph{Transition probabilities on orthocomplemented projective planes}, preprint (2026), version~2.2, \href{https://doi.org/10.5281/zenodo.25395097}{doi:10.5281/\allowbreak zenodo.25395097}; all versions, \href{https://doi.org/10.5281/zenodo.25033319}{doi:10.5281/\allowbreak zenodo.25033319}; \url{https://github.com/ajhewitt/chain-law-planes}.
 \bibitem[He5]{He5} A.~Hewitt, \emph{Quantum kinematics from sequences of answers}, preprint (2026), version~1.0; all versions, \href{https://doi.org/10.5281/zenodo.25580797}{doi:10.5281/\allowbreak zenodo.25580797}; \url{https://github.com/ajhewitt/chain-law-kinematics}.
 \bibitem[Ja]{Ja} G.~Janssen, \emph{Formal-reelle Jordanalgebren unendlicher Dimension und verallgemeinerte Positivit\"atsbereiche}, J. Reine Angew. Math. \textbf{249} (1971), 173--200. \href{https://doi.org/10.1515/crll.1971.249.173}{doi:10.1515/crll.1971.249.173}.
+\bibitem[LLLP]{LLLP} Y.~Lin, S.~B.~Lindstrom, B.~F.~Louren\c{c}o and T.~K.~Pong, \emph{Generalized power cones: optimal error bounds and automorphisms}, SIAM J. Optim. \textbf{34} (2024), 1316--1340. \href{https://doi.org/10.1137/22M1542921}{doi:10.1137/22M1542921}.
 \bibitem[Ni]{Ni} G.~Niestegge, \emph{Conditional probability, three-slit experiments, and the Jordan algebra structure of quantum mechanics}, Adv. Math. Phys. \textbf{2012} (2012), 156573. \href{https://doi.org/10.1155/2012/156573}{doi:10.1155/2012/156573}.
 \bibitem[Ni24]{Ni24} G.~Niestegge, \emph{Quantum transition probability in convex sets and self-dual cones}, Proc. R. Soc. A \textbf{480} (2024), 20230941. \href{https://doi.org/10.1098/rspa.2023.0941}{doi:10.1098/rspa.2023.0941}.
 \bibitem[So]{So} R.~D.~Sorkin, \emph{Quantum mechanics as quantum measure theory}, Modern Phys. Lett. A \textbf{9} (1994), 3119--3127. \href{https://doi.org/10.1142/S021773239400294X}{doi:10.1142/S021773239400294X}.

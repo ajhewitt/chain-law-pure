@@ -1,6 +1,6 @@
 # Filters leave pure states pure
 
-Alastair Hewitt (antÉ – Institute for Research in Anticipatory Systems), version 1.1, in preparation.
+Alastair Hewitt (antÉ – Institute for Research in Anticipatory Systems), version 1.1, January 2027.
 
 This repository holds the paper and the script that accompanies it:
 
@@ -31,7 +31,7 @@ Run `pdflatex chain_law_pure_states.tex` three times, for the references. The so
 
 ## Versions
 
-This is version 1.1, in preparation; the current release is version 1.0. [`CHANGES.md`](CHANGES.md) lists the changes between versions. Each release is archived on Zenodo, where [doi:10.5281/zenodo.25702842](https://doi.org/10.5281/zenodo.25702842) refers to all versions.
+This is version 1.1. [`CHANGES.md`](CHANGES.md) lists the changes between versions. Each release is archived on Zenodo, where [doi:10.5281/zenodo.25702842](https://doi.org/10.5281/zenodo.25702842) refers to all versions.
 
 ## Licence
 
